@@ -1,0 +1,182 @@
+[
+  {
+    "id": "m1",
+    "name": "Classic Espresso",
+    "category": "Hot Coffee",
+    "price": 120,
+    "rating": 4.8,
+    "description": "Bold, rich single-origin espresso shot with perfect crema.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m2",
+    "name": "Cappuccino",
+    "category": "Hot Coffee",
+    "price": 180,
+    "rating": 4.9,
+    "description": "Velvety steamed milk foam layered over double espresso.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m3",
+    "name": "Caramel Latte",
+    "category": "Hot Coffee",
+    "price": 220,
+    "rating": 4.7,
+    "description": "Smooth espresso with steamed milk and caramel drizzle on top.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1561882468-9110d70d2a78?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m4",
+    "name": "Mocha",
+    "category": "Hot Coffee",
+    "price": 240,
+    "rating": 4.6,
+    "description": "Indulgent blend of espresso, chocolate, and steamed milk.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba1?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m5",
+    "name": "Iced Latte",
+    "category": "Cold Coffee",
+    "price": 200,
+    "rating": 4.8,
+    "description": "Chilled espresso blended with cold milk over cube ice.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m6",
+    "name": "Cold Brew",
+    "category": "Cold Coffee",
+    "price": 250,
+    "rating": 4.9,
+    "description": "Slow-steeped cold brew for a smoother, sweeter coffee experience.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1517702087906-01fb6ece5b83?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m7",
+    "name": "Frappuccino",
+    "category": "Cold Coffee",
+    "price": 280,
+    "rating": 4.7,
+    "description": "Blended iced coffee with whipped cream and chocolate sauce.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m8",
+    "name": "Nitro Cold Brew",
+    "category": "Cold Coffee",
+    "price": 320,
+    "rating": 4.8,
+    "description": "Cold brew infused with nitrogen for a creamy, velvety texture.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m9",
+    "name": "Matcha Green Tea Latte",
+    "category": "Teas",
+    "price": 210,
+    "rating": 4.9,
+    "description": "Premium Japanese matcha whisked with steamed oat milk.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m10",
+    "name": "Chai Tea Latte",
+    "category": "Teas",
+    "price": 160,
+    "rating": 4.7,
+    "description": "Aromatic blend of black tea, spices and steamed milk.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1598908314732-07113901949e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m11",
+    "name": "Peach Iced Tea",
+    "category": "Teas",
+    "price": 150,
+    "rating": 4.5,
+    "description": "Refreshing black tea with real peach syrup and mint leaves.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m12",
+    "name": "Butter Croissant",
+    "category": "Snacks",
+    "price": 120,
+    "rating": 4.6,
+    "description": "Flaky, golden layers of all-butter French pastry.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1555507036-ab1d4075c6f5?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m13",
+    "name": "Avocado Toast",
+    "category": "Snacks",
+    "price": 260,
+    "rating": 4.7,
+    "description": "Sourdough toast with smashed avocado, cherry tomatoes, and feta.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1541519227354-08fa5d50c820?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m14",
+    "name": "Club Sandwich",
+    "category": "Snacks",
+    "price": 280,
+    "rating": 4.5,
+    "description": "Triple-decker with veggies, paneer, lettuce, and creamy mayo.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m15",
+    "name": "Belgian Waffle",
+    "category": "Snacks",
+    "price": 220,
+    "rating": 4.8,
+    "description": "Crispy golden waffle with maple syrup, berries and cream.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m16",
+    "name": "Dark Chocolate Cake",
+    "category": "Desserts",
+    "price": 250,
+    "rating": 4.9,
+    "description": "Rich, moist dark chocolate layer cake with ganache frosting.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m17",
+    "name": "Tiramisu",
+    "category": "Desserts",
+    "price": 320,
+    "rating": 5.0,
+    "description": "Classic Italian dessert with mascarpone, espresso, and cocoa.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "m18",
+    "name": "Cheesecake Slice",
+    "category": "Desserts",
+    "price": 240,
+    "rating": 4.8,
+    "description": "New York-style baked cheesecake on a graham cracker crust.",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+  }
+]

@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Espresso Emporium's full menu — hot coffees, cold brews, teas, snacks, and desserts. Filter by category, search, and add to cart instantly.">
+  <title>Menu — Espresso Emporium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <div class="cart-icon" id="cart-icon-nav" role="button">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count">0</span>
+        </div>
+      </li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div style="background:linear-gradient(135deg,var(--primary),#8b4f25);padding:6rem 5% 3rem;margin-top:0;color:white;text-align:center;" class="fade-up">
+    <div class="hero-badge" style="color:var(--secondary);"><i class="fas fa-utensils"></i> Our Collection</div>
+    <h1 style="font-size:3rem;margin-bottom:1rem;">Our Menu</h1>
+    <p style="opacity:0.85;max-width:500px;margin:0 auto;font-size:1.05rem;">From morning espressos to afternoon cold brews — discover your perfect cup.</p>
+  </div>
+
+  <!-- SEARCH + FILTER -->
+  <div style="background:white;padding:1.5rem 5%;position:sticky;top:70px;z-index:100;border-bottom:1px solid rgba(107,63,31,0.1);box-shadow:0 4px 20px rgba(107,63,31,0.07);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div class="filter-tabs" style="margin:0;gap:0.4rem;">
+        <button class="filter-tab active" id="tab-all" onclick="filterMenu('All')">
+          <i class="fas fa-th"></i> All
+        </button>
+        <button class="filter-tab" onclick="filterMenu('Hot Coffee')">
+          <i class="fas fa-coffee"></i> Hot Coffee
+        </button>
+        <button class="filter-tab" onclick="filterMenu('Cold Coffee')">
+          <i class="fas fa-glass-martini-alt"></i> Cold Coffee
+        </button>
+        <button class="filter-tab" onclick="filterMenu('Teas')">
+          <i class="fas fa-leaf"></i> Teas
+        </button>
+        <button class="filter-tab" onclick="filterMenu('Snacks')">
+          <i class="fas fa-bread-slice"></i> Snacks
+        </button>
+        <button class="filter-tab" onclick="filterMenu('Desserts')">
+          <i class="fas fa-birthday-cake"></i> Desserts
+        </button>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search menu..." id="menu-search" oninput="searchMenu(this.value)">
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU GRID -->
+  <section class="section">
+    <div class="menu-grid stagger-list" id="menu-grid">
+      <div class="coffee-loader" style="grid-column:1/-1;text-align:center;">
+        <i class="fas fa-mug-hot coffee-cup-svg" style="font-size:3rem;color:var(--primary);margin-bottom:1rem;display:block;"></i>
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div id="no-results" style="display:none;text-align:center;padding:4rem;">
+      <i class="fas fa-search" style="font-size:3rem;color:var(--text-muted);opacity:0.4;"></i>
+      <p style="margin-top:1rem;color:var(--text-muted);">No items found. Try a different search.</p>
+    </div>
+  </section>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+      <button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0.00</span></div>
+      <button class="btn btn-primary w-100" onclick="proceedToCheckout()">
+        <i class="fas fa-credit-card"></i> Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Cart Button -->
+  <button class="btn btn-primary mobile-cart-btn" onclick="openCart()" id="mobile-cart-btn" style="display:none;">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="mobile-cart-count">Cart (0)</span>
+  </button>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">☕ Espresso Emporium</span>
+        <p>Crafting exceptional coffee experiences since 2014.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#" onclick="filterMenu('Hot Coffee')">Hot Coffee</a></li>
+          <li><a href="#" onclick="filterMenu('Cold Coffee')">Cold Coffee</a></li>
+          <li><a href="#" onclick="filterMenu('Teas')">Teas</a></li>
+          <li><a href="#" onclick="filterMenu('Snacks')">Snacks</a></li>
+          <li><a href="#" onclick="filterMenu('Desserts')">Desserts</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="order.html">Order Online</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="loyalty.html">Loyalty Program</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Hours</h4>
+        <ul>
+          <li style="color:rgba(245,230,211,0.65);">Mon–Fri: 7AM–10PM</li>
+          <li style="color:rgba(245,230,211,0.65);">Saturday: 8AM–11PM</li>
+          <li style="color:rgba(245,230,211,0.65);">Sunday: 9AM–9PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Espresso Emporium. All rights reserved. <br/> <br/><span style="color:var(--secondary);font-weight:600;letter-spacing:1px;font-size:0.9rem;">Designed & Developed by Prathamesh Giri<br><span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;margin-top:4px;display:inline-block;">Developed for Shubhangi Gavndagave (College Project)</span></span></p></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let allMenuItems = [];
+    let currentCategory = 'All';
+
+    async function loadMenu() {
+      try {
+        const data = await apiGet('/menu');
+        allMenuItems = data || [];
+        renderMenu(allMenuItems);
+      } catch(e) {
+        document.getElementById('menu-grid').innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--text-muted);">
+            <i class="fas fa-exclamation-triangle" style="font-size:3rem;opacity:0.4;"></i>
+            <p style="margin-top:1rem;">Could not load menu. Ensure the server is running on port 3000.</p>
+          </div>`;
+      }
+    }
+
+    function renderMenu(items) {
+      const grid = document.getElementById('menu-grid');
+      const noResults = document.getElementById('no-results');
+      
+      if (!items.length) {
+        grid.innerHTML = '';
+        noResults.style.display = 'block';
+        return;
+      }
+      
+      noResults.style.display = 'none';
+      grid.innerHTML = items.map((item, i) => `
+        <div class="menu-card hover-card card-3d" data-category="${item.category}" style="animation-delay:${i*0.05}s">
+          <div class="menu-card-img">
+            <img src="${item.image}" alt="${item.name}" loading="lazy"
+                 onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80'">
+            <span class="menu-category-badge">${item.category}</span>
+            ${!item.available ? '<span style="position:absolute;bottom:10px;left:10px;background:rgba(229,57,53,0.9);color:white;padding:0.25rem 0.75rem;border-radius:50px;font-size:0.75rem;font-weight:600;">Unavailable</span>' : ''}
+          </div>
+          <div class="menu-card-body">
+            <h3>${item.name}</h3>
+            <p>${item.description || 'A delightful blend crafted with premium ingredients.'}</p>
+            <div class="stars">
+              ${'★'.repeat(Math.floor(item.rating || 4))}${'☆'.repeat(5 - Math.floor(item.rating || 4))}
+              <span style="color:var(--text-muted);font-weight:600;margin-left:4px;">${item.rating || '4.5'}</span>
+            </div>
+          </div>
+          <div class="menu-card-footer">
+            <span class="price">₹${parseFloat(item.price).toFixed(2)}</span>
+            <button class="btn btn-primary" 
+                    style="padding:0.6rem 1.2rem;font-size:0.85rem;"
+                    ${!item.available ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}
+                    onclick="addToCart(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      // Update mobile cart btn
+      const count = getCartCount();
+      const mobileBtn = document.getElementById('mobile-cart-btn');
+      const mobileCount = document.getElementById('mobile-cart-count');
+      if (mobileBtn && window.innerWidth < 768) {
+        mobileBtn.style.display = count > 0 ? 'flex' : 'none';
+        if (mobileCount) mobileCount.textContent = `Cart (${count})`;
+      }
+    }
+
+    function filterMenu(category) {
+      currentCategory = category;
+      
+      // Update active tab
+      document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+      event?.target?.classList.add('active');
+      
+      if (category === 'All') {
+        document.getElementById('tab-all').classList.add('active');
+      }
+      
+      const filtered = category === 'All' 
+        ? allMenuItems 
+        : allMenuItems.filter(item => item.category === category);
+      
+      const searchVal = document.getElementById('menu-search').value.toLowerCase();
+      const final = searchVal 
+        ? filtered.filter(i => i.name.toLowerCase().includes(searchVal) || (i.description || '').toLowerCase().includes(searchVal))
+        : filtered;
+      
+      renderMenu(final);
+    }
+
+    function searchMenu(query) {
+      const items = currentCategory === 'All' 
+        ? allMenuItems 
+        : allMenuItems.filter(item => item.category === currentCategory);
+      
+      const filtered = query.trim() 
+        ? items.filter(i => 
+            i.name.toLowerCase().includes(query.toLowerCase()) || 
+            (i.description || '').toLowerCase().includes(query.toLowerCase()) ||
+            i.category.toLowerCase().includes(query.toLowerCase())
+          )
+        : items;
+      
+      renderMenu(filtered);
+    }
+
+    loadMenu();
+    
+    // Show mobile cart button on scroll
+    window.addEventListener('scroll', () => {
+      const mobileBtn = document.getElementById('mobile-cart-btn');
+      if (mobileBtn && window.innerWidth < 768 && getCartCount() > 0) {
+        mobileBtn.style.display = 'flex';
+        const mobileCount = document.getElementById('mobile-cart-count');
+        if (mobileCount) mobileCount.textContent = `Cart (${getCartCount()})`;
+      }
+    });
+  </script>
+</body>
+</html>

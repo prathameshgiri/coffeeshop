@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve a table at Espresso Emporium. Choose your date, time, table and number of guests with our interactive floor plan.">
+  <title>Reservations — Espresso Emporium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .res-page { padding: 7rem 5% 4rem; max-width: 1100px; margin: 0 auto; min-height: 100vh; }
+    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    @media(max-width: 900px) { .res-grid { grid-template-columns: 1fr; } }
+    .res-card { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: var(--shadow-sm); }
+
+    .guest-counter { display: flex; align-items: center; gap: 1.5rem; }
+    .guest-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--secondary); background: white; color: var(--primary); font-size: 1.2rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .guest-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .guest-num { font-size: 2rem; font-weight: 700; color: var(--primary); min-width: 50px; text-align: center; }
+
+    .floor-legend { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 4px; }
+    .legend-dot.available { background: rgba(76,175,80,0.3); border: 1px solid var(--success); }
+    .legend-dot.booked { background: rgba(229,57,53,0.15); border: 1px solid var(--error); }
+    .legend-dot.selected { background: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="reservation.html" class="active">Reserve</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <div class="cart-icon" id="cart-icon-nav" role="button">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count">0</span>
+        </div>
+      </li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div style="background:linear-gradient(135deg,var(--primary),#8b4f25);padding:6rem 5% 3rem;color:white;text-align:center;" class="fade-up">
+    <div class="hero-badge" style="color:var(--secondary);"><i class="fas fa-calendar-check"></i> Book a Table</div>
+    <h1 style="font-size:3rem;margin-bottom:1rem;">Make a Reservation</h1>
+    <p style="opacity:0.85;max-width:500px;margin:0 auto;">Reserve your perfect spot in our warm, welcoming space. We'd love to have you.</p>
+  </div>
+
+  <div class="res-page fade-up">
+    <div id="res-form-view">
+      <div class="res-grid">
+        <!-- BOOKING FORM -->
+        <div class="res-card">
+          <h2 style="color:var(--primary);margin-bottom:2rem;font-size:1.8rem;">
+            <i class="fas fa-calendar-alt" style="color:var(--secondary);margin-right:10px;"></i>Booking Details
+          </h2>
+
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="text" id="res-name" placeholder=" " required>
+              <label>Full Name *</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="tel" id="res-phone" placeholder=" " required>
+              <label>Phone Number *</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="email" id="res-email" placeholder=" ">
+              <label>Email Address (optional)</label>
+            </div>
+          </div>
+          <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="floating-input">
+              <input type="date" id="res-date" required>
+              <label>Date *</label>
+            </div>
+            <div class="floating-input">
+              <select id="res-time" required>
+                <option value="">Select time</option>
+                <option>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option>
+                <option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option>
+                <option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+                <option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option>
+                <option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option>
+              </select>
+              <label>Time *</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="font-weight:600;color:var(--text-dark);margin-bottom:1rem;display:block;">
+              <i class="fas fa-users" style="color:var(--secondary);margin-right:6px;"></i>Number of Guests
+            </label>
+            <div class="guest-counter">
+              <button class="guest-btn" onclick="changeGuest(-1)"><i class="fas fa-minus"></i></button>
+              <div class="guest-num" id="guest-count">2</div>
+              <button class="guest-btn" onclick="changeGuest(1)"><i class="fas fa-plus"></i></button>
+              <span style="color:var(--text-muted);font-size:0.9rem;">guests</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="floating-input">
+              <textarea id="res-notes" placeholder=" " rows="2"></textarea>
+              <label>Special Requests (optional)</label>
+            </div>
+          </div>
+
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;">
+            <i class="fas fa-info-circle" style="color:var(--secondary);"></i>
+            Selected table: <strong id="selected-table-display" style="color:var(--primary);">Not selected yet</strong>
+          </p>
+
+          <button class="btn btn-primary w-100" onclick="submitReservation()" id="res-submit-btn">
+            <i class="fas fa-calendar-check"></i> Confirm Reservation
+          </button>
+        </div>
+
+        <!-- FLOOR PLAN -->
+        <div class="res-card">
+          <h2 style="color:var(--primary);margin-bottom:1.5rem;font-size:1.5rem;">
+            <i class="fas fa-map" style="color:var(--secondary);margin-right:10px;"></i>Select Your Table
+          </h2>
+          <div class="floor-legend">
+            <div class="legend-item"><div class="legend-dot available"></div><span>Available</span></div>
+            <div class="legend-item"><div class="legend-dot booked"></div><span>Booked</span></div>
+            <div class="legend-item"><div class="legend-dot selected"></div><span>Your Selection</span></div>
+          </div>
+          <div class="floor-plan" id="floor-plan">
+            <!-- Tables generated by JS -->
+          </div>
+          <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:1rem;">
+            Click on a green table to select it
+          </p>
+          
+          <!-- Opening hours reminder -->
+          <div style="background:var(--bg);border-radius:12px;padding:1.2rem;margin-top:1.5rem;">
+            <h4 style="font-size:0.95rem;margin-bottom:0.75rem;color:var(--primary);font-family:var(--font-body);font-weight:700;">
+              <i class="fas fa-clock" style="color:var(--secondary);margin-right:6px;"></i>Opening Hours
+            </h4>
+            <div style="font-size:0.85rem;color:var(--text-muted);display:flex;flex-direction:column;gap:0.3rem;">
+              <span>Mon–Fri: 7:00 AM – 10:00 PM</span>
+              <span>Saturday: 8:00 AM – 11:00 PM</span>
+              <span>Sunday: 9:00 AM – 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div id="res-success-view" style="display:none;text-align:center;max-width:600px;margin:4rem auto;">
+      <div class="checkmark-circle">
+        <i class="fas fa-check"></i>
+      </div>
+      <h2 style="color:var(--primary);font-size:2rem;margin-bottom:1rem;">Reservation Confirmed! 🎉</h2>
+      <p style="color:var(--text-muted);margin-bottom:2rem;">Your table has been reserved. We can't wait to see you!</p>
+      <div id="res-details-card" style="background:white;border-radius:16px;padding:2rem;box-shadow:var(--shadow-md);text-align:left;margin-bottom:2rem;">
+      </div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="document.getElementById('res-success-view').style.display='none';document.getElementById('res-form-view').style.display='block';">
+          <i class="fas fa-plus"></i> New Reservation
+        </button>
+        <a href="index.html" class="btn btn-primary">
+          <i class="fas fa-home"></i> Go Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0.00</span></div>
+      <button class="btn btn-primary w-100" onclick="proceedToCheckout()"><i class="fas fa-credit-card"></i> Checkout</button>
+    </div>
+  </div>
+
+  <footer style="background:var(--text-dark);color:rgba(245,230,211,0.8);padding:3rem 5% 1.5rem;text-align:center;margin-top:4rem;">
+    <div class="footer-bottom"><p>© 2024 Espresso Emporium. All rights reserved. <br/> <br/><span style="color:var(--secondary);font-weight:600;letter-spacing:1px;font-size:0.9rem;">Designed & Developed by Prathamesh Giri<br><span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;margin-top:4px;display:inline-block;">Developed for Shubhangi Gavndagave (College Project)</span></span></p></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let guestCount = 2;
+    let selectedTable = null;
+    
+    // Table configuration (true = booked, false = available)
+    const tables = [
+      { id: 1, name: 'T1', capacity: 2, booked: false },
+      { id: 2, name: 'T2', capacity: 2, booked: true },
+      { id: 3, name: 'T3', capacity: 4, booked: false },
+      { id: 4, name: 'T4', capacity: 4, booked: false },
+      { id: 5, name: 'T5', capacity: 2, booked: true },
+      { id: 6, name: 'T6', capacity: 6, booked: false },
+      { id: 7, name: 'T7', capacity: 2, booked: false },
+      { id: 8, name: 'T8', capacity: 4, booked: true },
+      { id: 9, name: 'T9', capacity: 2, booked: false },
+      { id: 10, name: 'T10', capacity: 4, booked: false },
+      { id: 11, name: 'T11', capacity: 6, booked: false },
+      { id: 12, name: 'T12', capacity: 2, booked: true },
+    ];
+
+    function renderFloorPlan() {
+      const plan = document.getElementById('floor-plan');
+      plan.innerHTML = tables.map(table => `
+        <div class="table-spot ${table.booked ? 'booked' : 'available'} ${selectedTable?.id === table.id ? 'selected' : ''}"
+             onclick="${!table.booked ? `selectTable(${table.id})` : 'void(0)'}"
+             title="${table.booked ? 'Already booked' : `Table ${table.id} — ${table.capacity} seats`}">
+          <i class="fas fa-chair"></i>
+          <span>${table.name}</span>
+          <span style="font-size:0.7rem;">${table.capacity} seats</span>
+        </div>
+      `).join('');
+    }
+
+    function selectTable(id) {
+      selectedTable = tables.find(t => t.id === id);
+      document.getElementById('selected-table-display').textContent = `Table ${id} (${selectedTable.capacity} seats)`;
+      renderFloorPlan();
+    }
+
+    function changeGuest(delta) {
+      guestCount = Math.max(1, Math.min(12, guestCount + delta));
+      document.getElementById('guest-count').textContent = guestCount;
+    }
+
+    async function submitReservation() {
+      const name = document.getElementById('res-name').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+
+      if (!name || !phone || !date || !time) {
+        showToast('Please fill in all required fields!', 'warning');
+        return;
+      }
+      if (!selectedTable) {
+        showToast('Please select a table from the floor plan!', 'warning');
+        return;
+      }
+      if (guestCount > selectedTable.capacity) {
+        showToast(`Table ${selectedTable.id} only fits ${selectedTable.capacity} guests. Please select a larger table.`, 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('res-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Confirming...';
+
+      try {
+        await apiPost('/reservations', {
+          name, phone,
+          email: document.getElementById('res-email').value,
+          date, time,
+          guests: guestCount,
+          tableId: selectedTable.id,
+          tableName: selectedTable.name,
+          notes: document.getElementById('res-notes').value
+        });
+
+        // Show success
+        document.getElementById('res-details-card').innerHTML = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.95rem;">
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <span style="color:var(--text-muted);font-size:0.8rem;">NAME</span>
+              <strong>${name}</strong>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <span style="color:var(--text-muted);font-size:0.8rem;">PHONE</span>
+              <strong>${phone}</strong>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <span style="color:var(--text-muted);font-size:0.8rem;">DATE</span>
+              <strong>${date}</strong>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <span style="color:var(--text-muted);font-size:0.8rem;">TIME</span>
+              <strong>${time}</strong>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <span style="color:var(--text-muted);font-size:0.8rem;">TABLE</span>
+              <strong>Table ${selectedTable.id} (${selectedTable.capacity} seats)</strong>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <span style="color:var(--text-muted);font-size:0.8rem;">GUESTS</span>
+              <strong>${guestCount} guests</strong>
+            </div>
+          </div>
+        `;
+
+        // Mark table as booked
+        const t = tables.find(t => t.id === selectedTable.id);
+        if (t) t.booked = true;
+        selectedTable = null;
+
+        document.getElementById('res-form-view').style.display = 'none';
+        document.getElementById('res-success-view').style.display = 'block';
+        
+        showToast('Reservation confirmed! See you soon 🎉', 'success');
+      } catch(e) {
+        showToast('Could not complete reservation. Check server connection.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Reservation';
+      }
+    }
+
+    // Set min date to today
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('res-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+      }
+      renderFloorPlan();
+    });
+  </script>
+</body>
+</html>

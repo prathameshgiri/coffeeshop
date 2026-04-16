@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Espresso Emporium Gallery — Browse beautiful photos of our coffee, food, and space. Filter by category.">
+  <title>Gallery — Espresso Emporium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><div class="cart-icon" id="cart-icon-nav" role="button"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></div></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div style="background:linear-gradient(135deg,var(--primary),#8b4f25);padding:6rem 5% 3rem;color:white;text-align:center;" class="fade-up">
+    <div class="hero-badge"><i class="fas fa-images"></i> Visual Stories</div>
+    <h1 style="font-size:3rem;margin-bottom:1rem;">Gallery</h1>
+    <p style="opacity:0.85;max-width:500px;margin:0 auto;">Every shot tells a story. Browse our collection of moments, drinks, and spaces.</p>
+  </div>
+
+  <section class="section">
+    <div class="filter-tabs" style="margin-bottom:2.5rem;">
+      <button class="filter-tab active" onclick="filterGallery('all',event)">All</button>
+      <button class="filter-tab" onclick="filterGallery('coffee',event)">☕ Coffee</button>
+      <button class="filter-tab" onclick="filterGallery('food',event)">🥐 Food</button>
+      <button class="filter-tab" onclick="filterGallery('space',event)">🏪 Space</button>
+      <button class="filter-tab" onclick="filterGallery('people',event)">👥 People</button>
+    </div>
+
+    <div class="gallery-masonry" id="gallery-grid">
+      <!-- Gallery items populated by JS for easy filtering -->
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="close-lightbox" id="lb-close"><i class="fas fa-times"></i></button>
+    <button onclick="prevLightbox(event)" style="position:absolute;left:2rem;background:rgba(255,255,255,0.15);border:none;color:white;font-size:1.5rem;width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="fas fa-chevron-left"></i></button>
+    <div style="text-align:center;">
+      <img src="" alt="" class="lightbox-img" id="lightbox-img">
+      <p id="lightbox-caption" style="color:rgba(255,255,255,0.8);margin-top:1rem;font-size:0.95rem;"></p>
+    </div>
+    <button onclick="nextLightbox(event)" style="position:absolute;right:2rem;background:rgba(255,255,255,0.15);border:none;color:white;font-size:1.5rem;width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0.00</span></div><button class="btn btn-primary w-100" onclick="proceedToCheckout()"><i class="fas fa-credit-card"></i> Checkout</button></div>
+  </div>
+
+  <footer style="background:var(--text-dark);color:rgba(245,230,211,0.8);padding:3rem 5% 1.5rem;text-align:center;">
+    <div class="footer-bottom"><p>© 2024 Espresso Emporium. All rights reserved. <br/> <br/><span style="color:var(--secondary);font-weight:600;letter-spacing:1px;font-size:0.9rem;">Designed & Developed by Prathamesh Giri<br><span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;margin-top:4px;display:inline-block;">Developed for Shubhangi Gavndagave (College Project)</span></span></p></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    const galleryItems = [
+      { src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80', alt: 'Latte Art', caption: 'Signature Latte Art by Ravi', category: 'coffee' },
+      { src: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80', alt: 'Coffee Shop Interior', caption: 'Our warm, cozy interior', category: 'space' },
+      { src: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80', alt: 'Barista at work', caption: 'Crafting the perfect espresso', category: 'people' },
+      { src: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80', alt: 'Chocolate Cake', caption: 'Dark Chocolate Layer Cake', category: 'food' },
+      { src: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80', alt: 'Iced coffee', caption: 'Refreshing Iced Latte', category: 'coffee' },
+      { src: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80', alt: 'Matcha latte', caption: 'Premium Matcha Latte', category: 'coffee' },
+      { src: 'https://images.unsplash.com/photo-1555507036-ab1d4075c6f5?auto=format&fit=crop&w=600&q=80', alt: 'Croissant', caption: 'Fresh Butter Croissants', category: 'food' },
+      { src: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80', alt: 'Tiramisu', caption: 'Classic Italian Tiramisu', category: 'food' },
+      { src: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80', alt: 'Espresso machine', caption: 'Our state-of-the-art espresso machine', category: 'space' },
+      { src: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80', alt: 'Cappuccino', caption: 'Perfect Cappuccino', category: 'coffee' },
+      { src: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba1?auto=format&fit=crop&w=600&q=80', alt: 'Cold brew', caption: 'Smooth Cold Brew', category: 'coffee' },
+      { src: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c820?auto=format&fit=crop&w=600&q=80', alt: 'Avocado toast', caption: 'Smashed Avocado Toast', category: 'food' },
+      { src: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80', alt: 'Cheesecake', caption: 'NY-style Cheesecake', category: 'food' },
+      { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80', alt: 'Couple at coffee shop', caption: 'Making memories together', category: 'people' },
+      { src: 'https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=600&q=80', alt: 'Coffee shop window', caption: 'Perfect morning light', category: 'space' },
+    ];
+
+    let currentLightboxIndex = 0;
+    let filteredItems = [...galleryItems];
+
+    function renderGallery(items) {
+      filteredItems = items;
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = items.map((item, i) => `
+        <div class="gallery-item" onclick="openLightbox(${i})">
+          <img src="${item.src}" alt="${item.alt}" loading="lazy">
+          <div class="gallery-overlay"><span>${item.caption}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function filterGallery(category, e) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      if (e?.target) e.target.classList.add('active');
+      
+      const items = category === 'all' 
+        ? galleryItems 
+        : galleryItems.filter(i => i.category === category);
+      renderGallery(items);
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      const item = filteredItems[index];
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-img').alt = item.alt;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e?.target === document.getElementById('lightbox') || e?.target.id === 'lb-close' || e?.target.closest('#lb-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function nextLightbox(e) {
+      e.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex + 1) % filteredItems.length;
+      openLightbox(currentLightboxIndex);
+    }
+
+    function prevLightbox(e) {
+      e.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
+      openLightbox(currentLightboxIndex);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+      if (e.key === 'ArrowRight') nextLightbox(e);
+      if (e.key === 'ArrowLeft') prevLightbox(e);
+    });
+
+    document.getElementById('lb-close').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    renderGallery(galleryItems);
+  </script>
+</body>
+</html>

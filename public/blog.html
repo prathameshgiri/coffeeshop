@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Espresso Emporium Blog — Coffee guides, brewing tips, recipes, and stories from our baristas.">
+  <title>Blog — Espresso Emporium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><div class="cart-icon" id="cart-icon-nav" role="button"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></div></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div style="background:linear-gradient(135deg,var(--primary),#8b4f25);padding:6rem 5% 3rem;color:white;text-align:center;" class="fade-up">
+    <div class="hero-badge"><i class="fas fa-pen"></i> Stories & Guides</div>
+    <h1 style="font-size:3rem;margin-bottom:1rem;">Our Blog</h1>
+    <p style="opacity:0.85;max-width:500px;margin:0 auto;">Coffee guides, brewing tips, seasonal recipes, and behind-the-scenes stories.</p>
+  </div>
+
+  <section class="section">
+    <div class="blog-grid scroll-animate">
+      <!-- FEATURED POST -->
+      <div class="blog-featured">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Ultimate Guide to Cold Brew">
+        </div>
+        <div class="blog-content">
+          <span class="blog-badge">Brewing Guide</span>
+          <div class="blog-meta">
+            <span><i class="fas fa-calendar-alt"></i> April 10, 2024</span>
+            <span><i class="fas fa-user"></i> Ravi Kumar</span>
+            <span><i class="fas fa-clock"></i> 8 min read</span>
+          </div>
+          <h2>The Ultimate Guide to Cold Brew at Home</h2>
+          <p>Cold brew is deceptively simple — steep, wait, enjoy. But the difference between great cold brew and mediocre cold brew comes down to a few key variables: grind size, water temperature, steep time, and your coffee-to-water ratio. Our head barista Ravi shares everything you need to know...</p>
+          <a href="#" class="btn btn-primary">
+            <i class="fas fa-book-open"></i> Read Full Article
+          </a>
+        </div>
+      </div>
+
+      <!-- SIDEBAR POSTS -->
+      <div class="blog-sidebar">
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80" alt="Latte Art Tips">
+          </div>
+          <div class="blog-content">
+            <span class="blog-badge">Tips & Tricks</span>
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar-alt"></i> Apr 5, 2024</span>
+            </div>
+            <h3>5 Latte Art Techniques Every Coffee Lover Should Know</h3>
+            <p>From the classic heart to the impressive rosette — master these techniques to transform your home coffee ritual.</p>
+            <a href="#" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Read More →</a>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=400&q=80" alt="Matcha Blog">
+          </div>
+          <div class="blog-content">
+            <span class="blog-badge">Health & Wellness</span>
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar-alt"></i> Mar 28, 2024</span>
+            </div>
+            <h3>Matcha vs. Coffee: Which Should You Choose?</h3>
+            <p>Both are beloved morning rituals. We break down the caffeine content, health benefits, and taste profiles to help you decide.</p>
+            <a href="#" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MORE POSTS -->
+    <div style="margin-top:4rem;">
+      <h3 style="color:var(--primary);margin-bottom:2rem;font-size:1.8rem;">More Articles</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem;">
+        
+        <div class="blog-card scroll-animate" data-delay="1" style="flex-direction:column;">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1d4075c6f5?auto=format&fit=crop&w=400&q=80" alt="Pairing Blog">
+          </div>
+          <div class="blog-content">
+            <span class="blog-badge">Food & Pairing</span>
+            <div class="blog-meta"><span><i class="fas fa-calendar-alt"></i> Mar 20, 2024</span></div>
+            <h3>The Perfect Coffee & Pastry Pairings</h3>
+            <p>Light roast with croissant? Bold espresso with dark chocolate? Discover the science and art of pairing.</p>
+            <a href="#" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Read More →</a>
+          </div>
+        </div>
+
+        <div class="blog-card scroll-animate" data-delay="2" style="flex-direction:column;">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80" alt="Coffee Origin">
+          </div>
+          <div class="blog-content">
+            <span class="blog-badge">Origins</span>
+            <div class="blog-meta"><span><i class="fas fa-calendar-alt"></i> Mar 12, 2024</span></div>
+            <h3>From Farm to Cup: Our Trip to Colombian Coffee Farms</h3>
+            <p>Follow our founder Arvind on a 10-day journey through the Andes to meet the farmers who grow our beans.</p>
+            <a href="#" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Read More →</a>
+          </div>
+        </div>
+
+        <div class="blog-card scroll-animate" data-delay="3" style="flex-direction:column;">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80" alt="Recipe Blog">
+          </div>
+          <div class="blog-content">
+            <span class="blog-badge">Recipes</span>
+            <div class="blog-meta"><span><i class="fas fa-calendar-alt"></i> Feb 28, 2024</span></div>
+            <h3>How to Make Our Famous Tiramisu at Home</h3>
+            <p>Our head pastry chef Priya shares the exact recipe (almost!) for our legendary Italian dessert.</p>
+            <a href="#" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem;">Read More →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER MINI -->
+  <section class="newsletter-section">
+    <div class="section-header" style="color:white;">
+      <h2 style="color:white;font-size:2rem;" class="scroll-animate">Get Articles in Your Inbox</h2>
+      <p class="scroll-animate" style="opacity:0.85;">Subscribe for weekly brewing tips, recipes & coffee stories.</p>
+    </div>
+    <form class="newsletter-form scroll-animate" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Subscribe</button>
+    </form>
+  </section>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0.00</span></div><button class="btn btn-primary w-100" onclick="proceedToCheckout()"><i class="fas fa-credit-card"></i> Checkout</button></div>
+  </div>
+
+  <footer style="background:var(--text-dark);color:rgba(245,230,211,0.8);padding:3rem 5% 1.5rem;text-align:center;">
+    <div class="footer-bottom"><p>© 2024 Espresso Emporium. All rights reserved. <br/> <br/><span style="color:var(--secondary);font-weight:600;letter-spacing:1px;font-size:0.9rem;">Designed & Developed by Prathamesh Giri<br><span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;margin-top:4px;display:inline-block;">Developed for Shubhangi Gavndagave (College Project)</span></span></p></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — Espresso Emporium Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><span class="logo-icon"><i class="fas fa-coffee"></i></span><span class="logo-text">Emporium Admin</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span class="nav-text">Dashboard</span></a></li>
+      <li><a href="manage-orders.html"><i class="fas fa-shopping-bag"></i><span class="nav-text">Orders</span></a></li>
+      <li><a href="manage-menu.html"><i class="fas fa-utensils"></i><span class="nav-text">Menu</span></a></li>
+      <li><a href="inventory.html"><i class="fas fa-boxes"></i><span class="nav-text">Inventory</span></a></li>
+      <li><a href="manage-staff.html"><i class="fas fa-users"></i><span class="nav-text">Staff</span></a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-line"></i><span class="nav-text">Reports</span></a></li>
+      <li><a href="reservations.html"><i class="fas fa-calendar-alt"></i><span class="nav-text">Reservations</span></a></li>
+      <li><a href="settings.html"><i class="fas fa-cog"></i><span class="nav-text">Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i><span class="nav-text">Logout</span></a></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Reports & Analytics</span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-secondary" style="font-size:0.85rem;" onclick="exportToPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+        <div class="admin-profile" id="logout-btn"><div class="admin-avatar">A</div><span class="admin-name">Admin</span></div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Reports & Analytics</h1><div class="page-subtitle">Business insights and performance metrics.</div></div>
+      </div>
+
+      <!-- KPI SUMMARY -->
+      <div class="stats-grid" id="kpi-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+          <div class="stat-info">
+            <h3>Total Revenue</h3>
+            <div class="stat-value">₹<span id="kpi-revenue">0</span></div>
+            <div class="stat-change up"><i class="fas fa-arrow-up"></i> All-time</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(33,150,243,0.12);color:#2196F3;"><i class="fas fa-shopping-bag"></i></div>
+          <div class="stat-info">
+            <h3>Total Orders</h3>
+            <div class="stat-value" id="kpi-orders">0</div>
+            <div class="stat-change up"><i class="fas fa-arrow-up"></i> All-time</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(76,175,80,0.12);color:#4CAF50;"><i class="fas fa-chart-line"></i></div>
+          <div class="stat-info">
+            <h3>Avg Order Value</h3>
+            <div class="stat-value">₹<span id="kpi-avg">0</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(156,39,176,0.12);color:#9C27B0;"><i class="fas fa-star"></i></div>
+          <div class="stat-info">
+            <h3>Completion Rate</h3>
+            <div class="stat-value"><span id="kpi-rate">0</span>%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-bar" style="color:var(--accent)"></i> Monthly Revenue Trend</h3>
+          <canvas id="monthlyChart" height="90"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-pie" style="color:var(--accent)"></i> Order Types</h3>
+          <canvas id="orderTypeChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-bar" style="color:var(--accent)"></i> Hourly Peak Times</h3>
+          <canvas id="hourlyChart" height="180"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-medal" style="color:var(--accent)"></i> Top 5 Selling Items</h3>
+          <div id="top-items-list" style="margin-top:0.5rem;"></div>
+        </div>
+      </div>
+
+      <!-- RECENT ORDERS TABLE -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3><i class="fas fa-receipt"></i> Order Breakdown</h3>
+          <button class="btn btn-secondary" onclick="exportOrdersCSV()"><i class="fas fa-download"></i> Export</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Subtotal</th>
+                <th>Tax</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody">
+              <tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+  Chart.defaults.color = '#a0a0b0';
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+
+  let ordersData = [];
+
+  async function loadReports() {
+    const [reports, orders] = await Promise.all([apiFetch('/reports'), apiFetch('/orders')]);
+    ordersData = orders || [];
+    
+    if (reports) {
+      animateValue(document.getElementById('kpi-revenue'), 0, parseFloat(reports.totalRevenue || 0));
+      animateValue(document.getElementById('kpi-orders'), 0, reports.totalOrders || 0);
+      animateValue(document.getElementById('kpi-avg'), 0, parseFloat(reports.avgOrderValue || 0));
+      const completed = ordersData.filter(o => o.status === 'Delivered').length;
+      const rate = ordersData.length ? ((completed / ordersData.length) * 100).toFixed(1) : 0;
+      animateValue(document.getElementById('kpi-rate'), 0, parseFloat(rate));
+    }
+
+    // Reports table
+    renderOrderTable(ordersData);
+
+    // Top items
+    const itemCounts = {};
+    ordersData.forEach(o => (o.items || []).forEach(i => {
+      itemCounts[i.name] = (itemCounts[i.name] || 0) + (i.qty || 1);
+    }));
+    const top5 = Object.entries(itemCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const maxCount = top5[0]?.[1] || 1;
+    const colors = ['#C8860A', '#2196F3', '#4CAF50', '#9C27B0', '#FF5722'];
+    document.getElementById('top-items-list').innerHTML = top5.length ? top5.map(([name, cnt], i) => `
+      <div style="margin-bottom:0.75rem;">
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:4px;">
+          <span>${name}</span><span style="font-weight:700;color:${colors[i]};">${cnt} sold</span>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);height:8px;border-radius:4px;">
+          <div style="height:100%;width:${(cnt/maxCount*100).toFixed(0)}%;background:${colors[i]};border-radius:4px;transition:width 1.5s;"></div>
+        </div>
+      </div>
+    `).join('') : '<p style="color:var(--text-muted);font-size:0.9rem;">No order data yet.</p>';
+  }
+
+  function renderOrderTable(orders) {
+    const tbody = document.getElementById('report-tbody');
+    if (!orders.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted);">No orders yet</td></tr>';
+      return;
+    }
+    tbody.innerHTML = [...orders].reverse().map(o => `
+      <tr>
+        <td style="font-size:0.82rem;color:var(--text-muted);">${o.date ? new Date(o.date).toLocaleDateString('en-US',{month:'short',day:'numeric'}) : '—'}</td>
+        <td style="font-family:monospace;font-size:0.82rem;color:var(--text-muted);">#${(o.id || '').substring(0,8).toUpperCase()}</td>
+        <td style="font-weight:600;">${o.customer || '—'}</td>
+        <td style="color:var(--text-muted);font-size:0.82rem;">${(o.items || []).length} item(s)</td>
+        <td>₹${parseFloat(o.subtotal || 0).toFixed(2)}</td>
+        <td style="color:var(--text-muted);">₹${parseFloat(o.tax || 0).toFixed(2)}</td>
+        <td style="font-weight:700;color:var(--accent);">₹${parseFloat(o.total || 0).toFixed(2)}</td>
+        <td style="color:var(--text-muted);font-size:0.82rem;">${o.paymentMethod || '—'}</td>
+        <td><span class="badge ${statusClass(o.status)}">${o.status}</span></td>
+      </tr>
+    `).join('');
+  }
+
+  function exportOrdersCSV() {
+    const rows = ordersData.map(o => ({
+      Date: o.date || '', OrderId: (o.id||'').substring(0,8), Customer: o.customer || '',
+      Items: (o.items||[]).length, Total: o.total || 0, Payment: o.paymentMethod || '', Status: o.status || ''
+    }));
+    exportToCSV(rows, 'orders-report');
+  }
+
+  function initCharts() {
+    new Chart(document.getElementById('monthlyChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [{
+          label: 'Revenue ($)',
+          data: [2800,3200,2950,4100,3800,5200,4700,5800,4900,6100,5600,7200],
+          backgroundColor: 'rgba(200,134,10,0.6)',
+          borderColor: '#C8860A',
+          borderWidth: 1,
+          borderRadius: 6,
+          hoverBackgroundColor: '#C8860A'
+        }]
+      },
+      options: {
+        responsive: true,
+        animation: { duration: 1500 },
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('orderTypeChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Dine-In', 'Takeaway', 'Delivery'],
+        datasets: [{ data: [48, 32, 20], backgroundColor: ['#C8860A', '#2196F3', '#4CAF50'], borderWidth: 0, hoverOffset: 5 }]
+      },
+      options: {
+        responsive: true, animation: { duration: 1500 }, cutout: '60%',
+        plugins: { legend: { position: 'bottom', labels: { padding: 14, boxWidth: 12, font: { size: 11 } } } }
+      }
+    });
+
+    new Chart(document.getElementById('hourlyChart'), {
+      type: 'line',
+      data: {
+        labels: ['7AM','8AM','9AM','10AM','11AM','12PM','1PM','2PM','3PM','4PM','5PM','6PM','7PM','8PM','9PM'],
+        datasets: [{
+          label: 'Orders',
+          data: [5,12,22,18,15,28,35,30,20,16,22,25,20,15,10],
+          borderColor: '#2196F3',
+          backgroundColor: 'rgba(33,150,243,0.06)',
+          tension: 0.4, fill: true, borderWidth: 2,
+          pointRadius: 3, pointBackgroundColor: '#2196F3'
+        }]
+      },
+      options: {
+        responsive: true, animation: { duration: 1500 },
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' } },
+          x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+  }
+
+  loadReports();
+  initCharts();
+</script>
+</body>
+</html>

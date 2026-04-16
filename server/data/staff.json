@@ -1,0 +1,62 @@
+[
+  {
+    "id": "s1",
+    "name": "Meera Kapoor",
+    "role": "Manager",
+    "email": "meera@espressoemporium.com",
+    "phone": "9876543200",
+    "joinDate": "2020-03-15",
+    "attendance": "present",
+    "avatar": "https://i.pravatar.cc/150?img=47"
+  },
+  {
+    "id": "s2",
+    "name": "Ravi Kumar",
+    "role": "Barista",
+    "email": "ravi@espressoemporium.com",
+    "phone": "9876543201",
+    "joinDate": "2021-06-01",
+    "attendance": "present",
+    "avatar": "https://i.pravatar.cc/150?img=12"
+  },
+  {
+    "id": "s3",
+    "name": "Priya Joshi",
+    "role": "Barista",
+    "email": "priya@espressoemporium.com",
+    "phone": "9876543202",
+    "joinDate": "2022-01-10",
+    "attendance": "absent",
+    "avatar": "https://i.pravatar.cc/150?img=32"
+  },
+  {
+    "id": "s4",
+    "name": "Anil Sharma",
+    "role": "Cashier",
+    "email": "anil@espressoemporium.com",
+    "phone": "9876543203",
+    "joinDate": "2021-09-20",
+    "attendance": "present",
+    "avatar": "https://i.pravatar.cc/150?img=59"
+  },
+  {
+    "id": "s5",
+    "name": "Kavya Nair",
+    "role": "Delivery",
+    "email": "kavya@espressoemporium.com",
+    "phone": "9876543204",
+    "joinDate": "2023-02-18",
+    "attendance": "present",
+    "avatar": "https://i.pravatar.cc/150?img=25"
+  },
+  {
+    "id": "s6",
+    "name": "Deepak Verma",
+    "role": "Barista",
+    "email": "deepak@espressoemporium.com",
+    "phone": "9876543205",
+    "joinDate": "2022-11-05",
+    "attendance": "present",
+    "avatar": "https://i.pravatar.cc/150?img=68"
+  }
+]

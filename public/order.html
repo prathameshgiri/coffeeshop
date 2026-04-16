@@ -1,0 +1,504 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Place your coffee order online at Espresso Emporium. Multi-step ordering — choose items, customize, and checkout with card, cash or UPI.">
+  <title>Order Online — Espresso Emporium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .order-page { padding: 7rem 5% 4rem; min-height: 100vh; }
+    .order-layout { display: grid; grid-template-columns: 1fr 360px; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+    @media(max-width: 900px) { .order-layout { grid-template-columns: 1fr; } }
+
+    .order-summary-panel {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+
+    .payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .payment-option { border: 2px solid rgba(107,63,31,0.15); border-radius: 12px; padding: 1.2rem 1rem; text-align: center; cursor: pointer; transition: var(--transition); }
+    .payment-option:hover { border-color: var(--secondary); }
+    .payment-option.selected { border-color: var(--primary); background: rgba(107,63,31,0.04); }
+    .payment-option i { font-size: 1.8rem; color: var(--secondary); margin-bottom: 0.5rem; display: block; }
+    .payment-option span { font-size: 0.85rem; font-weight: 600; }
+
+    .order-form-card { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: var(--shadow-sm); }
+    .order-form-card h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 2rem; }
+
+    .order-confirmation { text-align: center; padding: 3rem; background: white; border-radius: 20px; box-shadow: var(--shadow-md); }
+
+    .mini-item { display: flex; gap: 1rem; align-items: center; background: var(--bg); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.75rem; }
+    .mini-item img { width: 45px; height: 45px; border-radius: 8px; object-fit: cover; }
+    .mini-item-info { flex: 1; }
+    .mini-item-name { font-weight: 600; font-size: 0.9rem; }
+    .mini-item-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .mini-item-price { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html" class="active">Order Online</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <div class="cart-icon" id="cart-icon-nav" role="button">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count">0</span>
+        </div>
+      </li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="order-page fade-up">
+    <!-- STEP INDICATOR -->
+    <div class="step-indicator" id="step-indicator">
+      <div class="step active" id="step-dot-1">
+        <div class="step-num">1</div>
+        <div class="step-label">Select Items</div>
+      </div>
+      <div class="step-connector" id="conn-1"></div>
+      <div class="step" id="step-dot-2">
+        <div class="step-num">2</div>
+        <div class="step-label">Your Details</div>
+      </div>
+      <div class="step-connector" id="conn-2"></div>
+      <div class="step" id="step-dot-3">
+        <div class="step-num"><i class="fas fa-check"></i></div>
+        <div class="step-label">Confirm</div>
+      </div>
+    </div>
+
+    <div class="order-layout">
+      <!-- MAIN FORM AREA -->
+      <div>
+        <!-- STEP 1: Item Selection -->
+        <div class="order-form-card step-panel active" id="panel-1">
+          <h2><i class="fas fa-utensils" style="color:var(--secondary);margin-right:10px;"></i>Select Items</h2>
+          <div class="filter-tabs" style="justify-content:flex-start;margin-bottom:2rem;">
+            <button class="filter-tab active" onclick="filterOrderMenu('All',event)">All</button>
+            <button class="filter-tab" onclick="filterOrderMenu('Hot Coffee',event)">☕ Hot</button>
+            <button class="filter-tab" onclick="filterOrderMenu('Cold Coffee',event)">🧊 Cold</button>
+            <button class="filter-tab" onclick="filterOrderMenu('Teas',event)">🍵 Teas</button>
+            <button class="filter-tab" onclick="filterOrderMenu('Snacks',event)">🥐 Snacks</button>
+            <button class="filter-tab" onclick="filterOrderMenu('Desserts',event)">🍰 Desserts</button>
+          </div>
+          <div class="menu-grid" id="order-menu-grid" style="gap:1rem;">
+            <div class="coffee-loader" style="grid-column:1/-1;text-align:center;">
+              <i class="fas fa-mug-hot" style="font-size:3rem;color:var(--primary);display:block;margin-bottom:1rem;"></i>
+              <div class="loading-dots"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div style="margin-top:2rem;display:flex;justify-content:flex-end;">
+            <button class="btn btn-primary" onclick="goToStep(2)" id="step1-next">
+              Continue <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Customer Details -->
+        <div class="order-form-card step-panel" id="panel-2">
+          <h2><i class="fas fa-user" style="color:var(--secondary);margin-right:10px;"></i>Your Details</h2>
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="text" id="cust-name" placeholder=" " required>
+              <label>Full Name *</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="tel" id="cust-phone" placeholder=" " required>
+              <label>Phone Number *</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="email" id="cust-email" placeholder=" ">
+              <label>Email Address (optional)</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <select id="order-type">
+                <option value="">Select order type</option>
+                <option value="Dine-In">Dine-In</option>
+                <option value="Takeaway">Takeaway</option>
+                <option value="Delivery">Delivery</option>
+              </select>
+              <label>Order Type *</label>
+            </div>
+          </div>
+          <div id="address-group" class="form-group" style="display:none;">
+            <div class="floating-input">
+              <textarea id="cust-address" placeholder=" " rows="3"></textarea>
+              <label>Delivery Address *</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <textarea id="cust-notes" placeholder=" " rows="2"></textarea>
+              <label>Special Instructions (optional)</label>
+            </div>
+          </div>
+          
+          <h3 style="margin:2rem 0 1rem;font-size:1.2rem;color:var(--primary);">Payment Method</h3>
+          <div class="payment-options">
+            <div class="payment-option selected" onclick="selectPayment(this,'Card')" id="pay-card">
+              <i class="fas fa-credit-card"></i>
+              <span>Card</span>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this,'Cash')">
+              <i class="fas fa-money-bill-wave"></i>
+              <span>Cash</span>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this,'UPI')">
+              <i class="fas fa-qrcode"></i>
+              <span>UPI</span>
+            </div>
+          </div>
+          
+          <div style="display:flex;gap:1rem;margin-top:2rem;justify-content:space-between;">
+            <button class="btn btn-outline" onclick="goToStep(1)">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="btn btn-primary" onclick="goToStep(3)">
+              Review Order <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Confirmation -->
+        <div class="order-form-card step-panel" id="panel-3">
+          <h2><i class="fas fa-clipboard-check" style="color:var(--secondary);margin-right:10px;"></i>Order Review</h2>
+          <div id="order-review-items"></div>
+          <div id="order-review-details" style="background:var(--bg);border-radius:12px;padding:1.5rem;margin:1.5rem 0;"></div>
+          
+          <div style="display:flex;gap:1rem;margin-top:1.5rem;justify-content:space-between;">
+            <button class="btn btn-outline" onclick="goToStep(2)">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="btn btn-primary" onclick="placeOrder()" id="place-order-btn">
+              <i class="fas fa-bolt"></i> Place Order
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY PANEL -->
+      <div>
+        <div class="order-summary-panel">
+          <h3 style="font-size:1.3rem;color:var(--primary);margin-bottom:1.5rem;"><i class="fas fa-receipt" style="color:var(--secondary);margin-right:8px;"></i>Order Summary</h3>
+          <div id="summary-items">
+            <div style="text-align:center;color:var(--text-muted);padding:2rem 0;">
+              <i class="fas fa-shopping-bag" style="font-size:2rem;opacity:0.3;"></i>
+              <p style="margin-top:0.5rem;font-size:0.9rem;">Add items to see summary</p>
+            </div>
+          </div>
+          <div id="summary-totals" style="display:none;border-top:1px solid rgba(107,63,31,0.1);padding-top:1rem;margin-top:1rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-muted);">
+              <span>Subtotal</span><span id="sum-subtotal">₹0.00</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-muted);">
+              <span>Tax (5%)</span><span id="sum-tax">₹0.00</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;color:var(--primary);margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid rgba(107,63,31,0.1);">
+              <span>Total</span><span id="sum-total">₹0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="modal" id="success-modal">
+    <div class="modal-content" style="background:white;max-width:500px;text-align:center;border-radius:24px;padding:3rem;">
+      <div class="checkmark-circle">
+        <i class="fas fa-check"></i>
+      </div>
+      <h2 style="color:var(--primary);font-size:2rem;margin-bottom:0.75rem;">Order Placed! 🎉</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">Your order has been received. We'll start preparing it right away!</p>
+      <div id="order-id-display" style="background:var(--bg);padding:1rem;border-radius:12px;margin-bottom:2rem;font-family:monospace;font-size:0.9rem;color:var(--primary);font-weight:700;"></div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:2rem;">You can show this order ID at the counter for dine-in / takeaway.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="closeModal('success-modal');window.location.reload();">
+          <i class="fas fa-plus"></i> New Order
+        </button>
+        <a href="menu.html" class="btn btn-primary">
+          <i class="fas fa-book-open"></i> View Menu
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let orderCart = JSON.parse(localStorage.getItem('espresso_cart')) || [];
+    let allOrderItems = [];
+    let currentPayment = 'Card';
+    let currentStep = 1;
+
+    async function loadOrderMenu() {
+      try {
+        const data = await apiGet('/menu');
+        allOrderItems = data || [];
+        renderOrderMenu(allOrderItems);
+      } catch(e) {
+        document.getElementById('order-menu-grid').innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">Could not load menu. Start server on port 3000.</p>`;
+      }
+    }
+
+    function renderOrderMenu(items) {
+      const grid = document.getElementById('order-menu-grid');
+      if (!items.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No items found.</p>`;
+        return;
+      }
+      grid.innerHTML = items.map(item => {
+        const inCart = orderCart.find(c => c.id === item.id);
+        return `
+          <div class="menu-card hover-card" style="min-height:auto;">
+            <div class="menu-card-img" style="height:160px;">
+              <img src="${item.image}" alt="${item.name}" loading="lazy"
+                   onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80'">
+              <span class="menu-category-badge">${item.category}</span>
+            </div>
+            <div class="menu-card-body" style="padding:1rem;">
+              <h3 style="font-size:1rem;">${item.name}</h3>
+            </div>
+            <div class="menu-card-footer" style="padding:0.75rem 1rem;">
+              <span class="price" style="font-size:1.1rem;">₹${parseFloat(item.price).toFixed(2)}</span>
+              <div style="display:flex;align-items:center;gap:0.5rem;" id="qty-ctrl-${item.id}">
+                ${inCart ? `
+                  <button class="qty-btn" onclick="orderCartUpdate('${item.id}',-1)"><i class="fas fa-minus"></i></button>
+                  <span id="qty-${item.id}" style="font-weight:700;min-width:20px;text-align:center;">${inCart.qty}</span>
+                  <button class="qty-btn" onclick="orderCartUpdate('${item.id}',1)"><i class="fas fa-plus"></i></button>
+                ` : `
+                  <button class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.8rem;"
+                          onclick="orderCartAdd(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterOrderMenu(category, e) {
+      document.querySelectorAll('#panel-1 .filter-tab').forEach(t => t.classList.remove('active'));
+      if (e?.target) e.target.classList.add('active');
+      const filtered = category === 'All' ? allOrderItems : allOrderItems.filter(i => i.category === category);
+      renderOrderMenu(filtered);
+    }
+
+    function orderCartAdd(item) {
+      loadCart();
+      addToCart(item);
+      orderCart = JSON.parse(localStorage.getItem('espresso_cart')) || [];
+      updateSummary();
+      renderOrderMenu(allOrderItems.filter(i => {
+        const activeTab = document.querySelector('#panel-1 .filter-tab.active');
+        const cat = activeTab?.textContent?.trim()?.split(' ').slice(-1)[0];
+        return !cat || cat === 'All' || i.category.includes(cat);
+      }));
+    }
+
+    function orderCartUpdate(id, delta) {
+      loadCart();
+      updateQty(id, delta);
+      orderCart = JSON.parse(localStorage.getItem('espresso_cart')) || [];
+      updateSummary();
+      // Re-render to update qty controls
+      const allVisible = allOrderItems;
+      renderOrderMenu(allVisible);
+    }
+
+    function updateSummary() {
+      orderCart = JSON.parse(localStorage.getItem('espresso_cart')) || [];
+      const container = document.getElementById('summary-items');
+      const totalsDiv = document.getElementById('summary-totals');
+
+      if (!orderCart.length) {
+        container.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:2rem 0;"><i class="fas fa-shopping-bag" style="font-size:2rem;opacity:0.3;"></i><p style="margin-top:0.5rem;font-size:0.9rem;">Add items to see summary</p></div>`;
+        totalsDiv.style.display = 'none';
+        return;
+      }
+
+      container.innerHTML = orderCart.map(item => `
+        <div class="mini-item">
+          <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/45x45?text=☕'">
+          <div class="mini-item-info">
+            <div class="mini-item-name">${item.name}</div>
+            <div class="mini-item-sub">x${item.qty}</div>
+          </div>
+          <div class="mini-item-price">₹${(item.price * item.qty).toFixed(2)}</div>
+        </div>
+      `).join('');
+
+      const subtotal = orderCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+
+      totalsDiv.style.display = 'block';
+      document.getElementById('sum-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+      document.getElementById('sum-tax').textContent = `₹${tax.toFixed(2)}`;
+      document.getElementById('sum-total').textContent = `₹${total.toFixed(2)}`;
+    }
+
+    function selectPayment(el, method) {
+      currentPayment = method;
+      document.querySelectorAll('.payment-option').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      
+      // Show/hide address for delivery
+      const orderType = document.getElementById('order-type')?.value;
+      document.getElementById('address-group').style.display = orderType === 'Delivery' ? 'block' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('order-type')?.addEventListener('change', (e) => {
+        document.getElementById('address-group').style.display = e.target.value === 'Delivery' ? 'block' : 'none';
+      });
+    });
+
+    function goToStep(step) {
+      if (step === 2) {
+        orderCart = JSON.parse(localStorage.getItem('espresso_cart')) || [];
+        if (!orderCart.length) {
+          showToast('Please add at least one item to your order!', 'warning');
+          return;
+        }
+      }
+
+      if (step === 3) {
+        const name = document.getElementById('cust-name')?.value?.trim();
+        const phone = document.getElementById('cust-phone')?.value?.trim();
+        const type = document.getElementById('order-type')?.value;
+        if (!name || !phone || !type) {
+          showToast('Please fill in all required fields!', 'warning');
+          return;
+        }
+        buildOrderReview();
+      }
+
+      currentStep = step;
+
+      // Update step dots
+      document.querySelectorAll('.step').forEach((s, i) => {
+        s.classList.remove('active', 'done');
+        if (i + 1 < step) s.classList.add('done');
+        if (i + 1 === step) s.classList.add('active');
+      });
+
+      document.querySelectorAll('.step-connector').forEach((c, i) => {
+        c.classList.toggle('done', i + 1 < step);
+      });
+
+      // Show/hide panels
+      document.querySelectorAll('.step-panel').forEach((p, i) => {
+        p.classList.toggle('active', i + 1 === step);
+      });
+    }
+
+    function buildOrderReview() {
+      orderCart = JSON.parse(localStorage.getItem('espresso_cart')) || [];
+      const subtotal = orderCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+      
+      document.getElementById('order-review-items').innerHTML = orderCart.map(item => `
+        <div class="mini-item">
+          <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/45x45?text=☕'">
+          <div class="mini-item-info">
+            <div class="mini-item-name">${item.name}</div>
+            <div class="mini-item-sub">x${item.qty} @ ₹${item.price.toFixed(2)}</div>
+          </div>
+          <div class="mini-item-price">₹${(item.price * item.qty).toFixed(2)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('order-review-details').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.9rem;">
+          <div><strong>Name:</strong> ${document.getElementById('cust-name').value}</div>
+          <div><strong>Phone:</strong> ${document.getElementById('cust-phone').value}</div>
+          <div><strong>Order Type:</strong> ${document.getElementById('order-type').value}</div>
+          <div><strong>Payment:</strong> ${currentPayment}</div>
+        </div>
+        ${document.getElementById('cust-notes')?.value ? `<div style="margin-top:0.75rem;font-size:0.9rem;"><strong>Notes:</strong> ${document.getElementById('cust-notes').value}</div>` : ''}
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(107,63,31,0.1);display:flex;justify-content:space-between;font-weight:700;color:var(--primary);">
+          <span>Total (+ 5% tax): </span>
+          <span>₹${total.toFixed(2)}</span>
+        </div>
+      `;
+    }
+
+    async function placeOrder() {
+      orderCart = JSON.parse(localStorage.getItem('espresso_cart')) || [];
+      const btn = document.getElementById('place-order-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Placing...';
+
+      const subtotal = orderCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const tax = subtotal * 0.05;
+
+      const orderData = {
+        customer: document.getElementById('cust-name').value,
+        phone: document.getElementById('cust-phone').value,
+        email: document.getElementById('cust-email')?.value || '',
+        orderType: document.getElementById('order-type').value,
+        address: document.getElementById('cust-address')?.value || '',
+        notes: document.getElementById('cust-notes')?.value || '',
+        paymentMethod: currentPayment,
+        items: orderCart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+        subtotal: subtotal.toFixed(2),
+        tax: tax.toFixed(2),
+        total: (subtotal + tax).toFixed(2)
+      };
+
+      try {
+        const result = await apiPost('/orders', orderData);
+        document.getElementById('order-id-display').textContent = `Order #${result.orderId?.substring(0, 12)?.toUpperCase() || 'EE-' + Date.now()}`;
+        clearCart();
+        document.getElementById('success-modal').classList.add('active');
+      } catch(e) {
+        showToast('Order could not be placed. Check server connection.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-bolt"></i> Place Order';
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateSummary();
+      loadOrderMenu();
+    });
+  </script>
+</body>
+</html>

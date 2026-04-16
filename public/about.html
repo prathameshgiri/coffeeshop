@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about Espresso Emporium — our history, values, and the passionate team behind every cup.">
+  <title>About Us — Espresso Emporium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem; }
+    .team-card { background: white; border-radius: 20px; overflow: hidden; text-align: center; box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .team-img { height: 220px; overflow: hidden; position: relative; }
+    .team-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .team-card:hover .team-img img { transform: scale(1.08); }
+    .team-body { padding: 1.5rem; }
+    .team-body h3 { color: var(--primary); margin-bottom: 0.25rem; }
+    .team-role { color: var(--secondary); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .team-body p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; }
+    
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+    .value-item { text-align: center; padding: 2rem; }
+    .value-icon { font-size: 3rem; color: var(--secondary); margin-bottom: 1rem; display: block; }
+    .value-item h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .value-item p { color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><div class="cart-icon" id="cart-icon-nav" role="button"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></div></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <div style="background:linear-gradient(rgba(0,0,0,0.6),rgba(44,24,16,0.7)),url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:7rem 5% 4rem;" class="fade-up">
+    <div>
+      <div class="hero-badge"><i class="fas fa-heart"></i> Our Story</div>
+      <h1 style="font-size:3.5rem;margin-bottom:1rem;">About Us</h1>
+      <p style="opacity:0.9;font-size:1.15rem;max-width:600px;margin:0 auto;">A decade of passion, precision, and perfect coffee. This is who we are.</p>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;" class="scroll-animate">
+      <div>
+        <span class="section-label">Est. 2014</span>
+        <h2 style="color:var(--primary);margin:0.75rem 0 1.5rem;font-size:2.5rem;">Born from a Love of Coffee</h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem;font-size:1.05rem;">
+          Espresso Emporium was founded by Arvind and Meera Kapoor with one simple vision: to create a space where exceptional coffee meets genuine hospitality. What started as a tiny 200 sq. ft. kiosk in Bandra has grown into Mumbai's most beloved coffee destination.
+        </p>
+        <p style="color:var(--text-muted);line-height:1.8;font-size:1.05rem;">
+          Every cup we serve is the result of months of sourcing, weeks of profiling, and years of learning. We believe coffee is not just a beverage — it's a ritual, a conversation, a moment of pause in a busy world.
+        </p>
+        <div style="display:flex;gap:2rem;margin-top:2rem;">
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;font-weight:700;color:var(--primary);font-family:var(--font-heading);">150K+</div>
+            <div style="font-size:0.9rem;color:var(--text-muted);">Cups Served</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;font-weight:700;color:var(--primary);font-family:var(--font-heading);">10</div>
+            <div style="font-size:0.9rem;color:var(--text-muted);">Years of Excellence</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;font-weight:700;color:var(--primary);font-family:var(--font-heading);">8</div>
+            <div style="font-size:0.9rem;color:var(--text-muted);">Industry Awards</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=80" alt="Our coffee shop" style="width:100%;height:450px;object-fit:cover;">
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section bg-light">
+    <div class="section-header">
+      <span class="section-label scroll-animate">Our Journey</span>
+      <h2 class="scroll-animate">A Decade of Coffee Excellence</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item scroll-animate">
+        <div class="timeline-content">
+          <h3>The First Kiosk Opens</h3>
+          <p>Arvind and Meera open a tiny 200 sq. ft. coffee kiosk in Bandra West. The 3-item menu sells out every day for the first month.</p>
+        </div>
+        <div class="timeline-year"><span>2014</span></div>
+        <div class="timeline-content">
+          <p style="color:var(--text-muted);font-style:italic;">"We expected slow days. We were wrong — in the best possible way."</p>
+        </div>
+      </div>
+      <div class="timeline-item scroll-animate">
+        <div class="timeline-content">
+          <h3>First Barista Championship Win</h3>
+          <p>Our head barista Ravi wins the Mumbai Barista Championship, putting Espresso Emporium on the city's coffee map.</p>
+        </div>
+        <div class="timeline-year"><span>2016</span></div>
+        <div class="timeline-content" style="background:transparent;box-shadow:none;"></div>
+      </div>
+      <div class="timeline-item scroll-animate">
+        <div class="timeline-content">
+          <h3>New Full Café Location</h3>
+          <p>We move to our current flagship 2,000 sq. ft. space with a full kitchen, specialty bar, and dedicated workspace area.</p>
+        </div>
+        <div class="timeline-year"><span>2018</span></div>
+        <div class="timeline-content">
+          <p style="color:var(--text-muted);font-style:italic;">Added 8 new menu items including our signature Nitro Cold Brew.</p>
+        </div>
+      </div>
+      <div class="timeline-item scroll-animate">
+        <div class="timeline-content">
+          <h3>Online Ordering & Loyalty Launch</h3>
+          <p>Launched our online ordering platform and the Emporium Loyalty program, now with 5,000+ active members.</p>
+        </div>
+        <div class="timeline-year"><span>2021</span></div>
+        <div class="timeline-content" style="background:transparent;box-shadow:none;"></div>
+      </div>
+      <div class="timeline-item scroll-animate">
+        <div class="timeline-content">
+          <h3>Decade of Excellence</h3>
+          <p>10 years of brewing, growing, and community building. Recognized as Mumbai's Best Independent Coffee Shop for the 3rd consecutive year.</p>
+        </div>
+        <div class="timeline-year"><span>2024</span></div>
+        <div class="timeline-content">
+          <p style="color:var(--text-muted);font-style:italic;">Thank you to every customer, partner, and team member who made this possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label scroll-animate">The Humans Behind the Cups</span>
+      <h2 class="scroll-animate">Meet Our Team</h2>
+      <p class="scroll-animate">Each person brings unique skills and a shared passion for great coffee.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card hover-card scroll-animate" data-delay="1">
+        <div class="team-img"><img src="https://i.pravatar.cc/300?img=8" alt="Arvind Kapoor"></div>
+        <div class="team-body">
+          <h3>Arvind Kapoor</h3>
+          <div class="team-role">Co-Founder & CEO</div>
+          <p>15 years in specialty coffee. Has visited farms in Colombia, Ethiopia, and India to personally select our beans.</p>
+        </div>
+      </div>
+      <div class="team-card hover-card scroll-animate" data-delay="2">
+        <div class="team-img"><img src="https://i.pravatar.cc/300?img=47" alt="Meera Kapoor"></div>
+        <div class="team-body">
+          <h3>Meera Kapoor</h3>
+          <div class="team-role">Co-Founder & Director of Ops</div>
+          <p>An MBA with a passion for people. Meera built the teams, systems, and culture that make Emporium feel like home.</p>
+        </div>
+      </div>
+      <div class="team-card hover-card scroll-animate" data-delay="3">
+        <div class="team-img"><img src="https://i.pravatar.cc/300?img=12" alt="Ravi Kumar"></div>
+        <div class="team-body">
+          <h3>Ravi Kumar</h3>
+          <div class="team-role">Head Barista & Champion</div>
+          <p>3x Mumbai Barista Champion. His signature latte art and extraction techniques are the heart of our menu.</p>
+        </div>
+      </div>
+      <div class="team-card hover-card scroll-animate" data-delay="4">
+        <div class="team-img"><img src="https://i.pravatar.cc/300?img=32" alt="Priya Joshi"></div>
+        <div class="team-body">
+          <h3>Priya Joshi</h3>
+          <div class="team-role">Head of Pastry & Snacks</div>
+          <p>Trained in Paris, Priya creates our croissants, cakes, and seasonal pastries from scratch every single morning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section bg-light">
+    <div class="section-header">
+      <span class="section-label scroll-animate">What We Stand For</span>
+      <h2 class="scroll-animate">Our Values</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-item scroll-animate" data-delay="1">
+        <span class="value-icon"><i class="fas fa-heart"></i></span>
+        <h3>Passion First</h3>
+        <p>Every decision we make, big or small, comes from a deep love of coffee and people.</p>
+      </div>
+      <div class="value-item scroll-animate" data-delay="2">
+        <span class="value-icon"><i class="fas fa-balance-scale"></i></span>
+        <h3>Integrity</h3>
+        <p>We pay fair prices to our farmers, use honest ingredients, and are transparent with our customers.</p>
+      </div>
+      <div class="value-item scroll-animate" data-delay="3">
+        <span class="value-icon"><i class="fas fa-leaf"></i></span>
+        <h3>Sustainability</h3>
+        <p>From compostable cups to carbon-neutral sourcing, we're committed to protecting our planet.</p>
+      </div>
+      <div class="value-item scroll-animate" data-delay="4">
+        <span class="value-icon"><i class="fas fa-users"></i></span>
+        <h3>Community</h3>
+        <p>We host events, support local artists, and believe the best coffee shops build neighborhood bonds.</p>
+      </div>
+      <div class="value-item scroll-animate" data-delay="5">
+        <span class="value-icon"><i class="fas fa-flask"></i></span>
+        <h3>Innovation</h3>
+        <p>We experiment with new brewing methods, seasonal menus, and technology to keep improving.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0.00</span></div><button class="btn btn-primary w-100" onclick="proceedToCheckout()"><i class="fas fa-credit-card"></i> Checkout</button></div>
+  </div>
+
+  <footer style="background:var(--text-dark);color:rgba(245,230,211,0.8);padding:3rem 5% 1.5rem;text-align:center;">
+    <div class="footer-bottom"><p>© 2024 Espresso Emporium. All rights reserved. <br/> <br/><span style="color:var(--secondary);font-weight:600;letter-spacing:1px;font-size:0.9rem;">Designed & Developed by Prathamesh Giri<br><span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;margin-top:4px;display:inline-block;">Developed for Shubhangi Gavndagave (College Project)</span></span></p></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

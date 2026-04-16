@@ -1,0 +1,531 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Espresso Emporium — Experience the finest artisan coffee, premium blends and a warm welcoming atmosphere. Order online, make reservations, and join our loyalty program.">
+  <title>Espresso Emporium — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <div class="cart-icon" id="cart-icon-nav" role="button" aria-label="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count">0</span>
+        </div>
+      </li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero hero-parallax fade-up">
+    <div class="hero-content">
+      <div class="hero-badge fade-up-delay-1"><i class="fas fa-star"></i> Award-Winning Coffee Since 2014</div>
+      <h1 class="fade-up-delay-2">Awaken Your<br><span>Senses</span></h1>
+      <p class="fade-up-delay-3">Experience the finest artisan blends, sourced from single-origin farms, crafted with love in every cup.</p>
+      <div class="hero-buttons fade-up-delay-4">
+        <a href="order.html" class="btn btn-secondary glow-hover">
+          <i class="fas fa-bolt"></i> Order Now
+        </a>
+        <a href="menu.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.6);color:white;">
+          <i class="fas fa-book-open"></i> View Menu
+        </a>
+      </div>
+    </div>
+    <div class="scroll-indicator" onclick="document.querySelector('.counters-section').scrollIntoView({behavior:'smooth'})">
+      <i class="fas fa-chevron-down"></i>
+      <span>SCROLL</span>
+    </div>
+  </header>
+
+  <!-- COUNTER CARDS -->
+  <section class="counters-section">
+    <div class="counters-grid">
+      <div class="counter-card scroll-animate">
+        <div class="counter-icon"><i class="fas fa-coffee"></i></div>
+        <span class="counter-val" data-target="150000">0</span>
+        <span class="counter-label">Cups Served</span>
+      </div>
+      <div class="counter-card scroll-animate" data-delay="2">
+        <div class="counter-icon"><i class="fas fa-award"></i></div>
+        <span class="counter-val" data-target="10">0</span>
+        <span class="counter-label">Years of Excellence</span>
+      </div>
+      <div class="counter-card scroll-animate" data-delay="3">
+        <div class="counter-icon"><i class="fas fa-smile"></i></div>
+        <span class="counter-val" data-target="8500">0</span>
+        <span class="counter-label">Happy Customers</span>
+      </div>
+      <div class="counter-card scroll-animate" data-delay="4">
+        <div class="counter-icon"><i class="fas fa-leaf"></i></div>
+        <span class="counter-val" data-target="18">0</span>
+        <span class="counter-label">Menu Items</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MENU (Dynamic from API) -->
+  <section class="section bg-light">
+    <div class="section-header">
+      <span class="section-label scroll-animate">Our Bestsellers</span>
+      <h2 class="scroll-animate">Featured Menu</h2>
+      <p class="scroll-animate">Handpicked favorites loved by our customers every single day.</p>
+    </div>
+    <div class="menu-grid stagger-list" id="featured-menu">
+      <div class="coffee-loader" style="grid-column:1/-1;">
+        <i class="fas fa-mug-hot coffee-cup-svg"></i>
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:2.5rem;">
+      <a href="menu.html" class="btn btn-primary scroll-animate">
+        <i class="fas fa-arrow-right"></i> View Full Menu
+      </a>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label scroll-animate">Our Promise</span>
+      <h2 class="scroll-animate">Why Choose Us?</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card hover-card scroll-animate" data-delay="1">
+        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Premium Beans</h3>
+        <p>Ethically sourced single-origin beans from Colombia, Ethiopia, and Brazil, roasted fresh weekly.</p>
+      </div>
+      <div class="feature-card hover-card scroll-animate" data-delay="2">
+        <div class="feature-icon"><i class="fas fa-fire-alt"></i></div>
+        <h3>Expert Roasting</h3>
+        <p>Our master roasters craft precise profiles for each origin, unlocking deep, complex flavors.</p>
+      </div>
+      <div class="feature-card hover-card scroll-animate" data-delay="3">
+        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+        <h3>Eco-Friendly</h3>
+        <p>100% compostable packaging, solar-powered roastery, and partnerships with carbon-neutral farms.</p>
+      </div>
+      <div class="feature-card hover-card scroll-animate" data-delay="4">
+        <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+        <h3>Work & Relax</h3>
+        <p>High-speed Wi-Fi, cozy seating areas, and power outlets make us your perfect second office.</p>
+      </div>
+      <div class="feature-card hover-card scroll-animate" data-delay="5">
+        <div class="feature-icon"><i class="fas fa-truck"></i></div>
+        <h3>Fast Delivery</h3>
+        <p>Hot coffee delivered to your doorstep within 30 minutes. Available in our app and website.</p>
+      </div>
+      <div class="feature-card hover-card scroll-animate" data-delay="6">
+        <div class="feature-icon"><i class="fas fa-star"></i></div>
+        <h3>Loyalty Rewards</h3>
+        <p>Earn points with every purchase. Redeem for free drinks, pastries, and exclusive experiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODAY'S SPECIAL -->
+  <section class="section bg-light">
+    <div class="special-container">
+      <div class="special-img-wrapper scroll-animate slide-left pulse-ring">
+        <span class="special-badge"><i class="fas fa-fire"></i> Today Only</span>
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" 
+             alt="Today's Special — Caramel Macchiato Twist">
+      </div>
+      <div class="special-content scroll-animate slide-right">
+        <div class="special-label">☕ Today's Feature</div>
+        <h2>Caramel Macchiato Twist</h2>
+        <p>A dreamy balance of rich double espresso, silky steamed milk, and our house-made salted caramel drizzle. It's everything you love about a macchiato — elevated.</p>
+        <div class="special-price">₹4.99 <del>₹6.50</del></div>
+        
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">
+          <i class="fas fa-clock" style="color:var(--secondary);"></i> 
+          Available until <strong>5:00 PM</strong> today
+        </p>
+        
+        <div class="countdown">
+          <div class="countdown-item">
+            <span class="countdown-num" data-countdown="hours">00</span>
+            <span>Hrs</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" data-countdown="mins">00</span>
+            <span>Min</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" data-countdown="secs">00</span>
+            <span>Sec</span>
+          </div>
+        </div>
+        
+        <a href="order.html" class="btn btn-primary">
+          <i class="fas fa-bolt"></i> Order This Special
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label scroll-animate">Happy Customers</span>
+      <h2 class="scroll-animate">What People Say</h2>
+    </div>
+    <div class="testimonial-slider scroll-animate">
+      <div class="testimonial-slide active">
+        <div class="testimonial-card hover-card">
+          <p class="testimonial-text">"Espresso Emporium has completely ruined all other coffee for me. Their cold brew is silky, complex, and absolutely perfect every single time. It's become my non-negotiable morning ritual."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/150?img=47" alt="Priya S." class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Loyal Customer since 2019</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-card hover-card">
+          <p class="testimonial-text">"The ambiance is incredible — warm, cozy, and perfect for working. I come here every weekend with my laptop and the espresso keeps me productive all day. The staff knows my order by heart now!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/150?img=12" alt="Rahul M." class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Rahul Mehta</div>
+              <div class="testimonial-role">Remote Worker & Coffee Enthusiast</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-card hover-card">
+          <p class="testimonial-text">"Took my parents here for the first time and they were blown away. The matcha latte is the best I've ever had outside of Japan. And their tiramisu? Absolutely divine. This place is a gem!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/150?img=25" alt="Ananya P." class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Ananya Patel</div>
+              <div class="testimonial-role">Food Blogger & Gold Member</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-card hover-card">
+          <p class="testimonial-text">"The online ordering system is flawless. My order arrives exactly as requested, always hot, always fresh. The loyalty points I earn make every visit feel like a treat. Highly recommend to everyone!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/150?img=59" alt="Vikram S." class="testimonial-avatar">
+            <div>
+              <div class="testimonial-name">Vikram Singh</div>
+              <div class="testimonial-role">Corporate Executive</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots">
+      <div class="dot" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+      <div class="dot" data-index="3"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <section class="section bg-light">
+    <div class="section-header">
+      <span class="section-label scroll-animate">Our World</span>
+      <h2 class="scroll-animate">Gallery</h2>
+      <p class="scroll-animate">A glimpse into the warmth and beauty of Espresso Emporium.</p>
+    </div>
+    <div class="gallery-masonry scroll-animate">
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" alt="Coffee art" loading="lazy">
+        <div class="gallery-overlay"><span>Latte Art</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Coffee shop interior" loading="lazy">
+        <div class="gallery-overlay"><span>Our Ambiance</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=400&q=80" alt="Barista at work" loading="lazy">
+        <div class="gallery-overlay"><span>Our Baristas</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80" alt="Chocolate cake" loading="lazy">
+        <div class="gallery-overlay"><span>Desserts</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80" alt="Iced coffee" loading="lazy">
+        <div class="gallery-overlay"><span>Cold Drinks</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=400&q=80" alt="Matcha latte" loading="lazy">
+        <div class="gallery-overlay"><span>Matcha Love</span></div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:2rem;">
+      <a href="gallery.html" class="btn btn-outline scroll-animate">
+        <i class="fas fa-images"></i> View Full Gallery
+      </a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="section-header" style="color:white;">
+      <span class="section-label scroll-animate" style="color:rgba(255,255,255,0.7);">Stay Connected</span>
+      <h2 class="scroll-animate" style="color:white;">Join Our Coffee Community</h2>
+      <p class="scroll-animate" style="opacity:0.85;">Get exclusive deals, new menu announcements, and coffee tips straight to your inbox every week.</p>
+    </div>
+    <form class="newsletter-form scroll-animate" onsubmit="subscribeNewsletter(event)" id="newsletter-form">
+      <input type="email" placeholder="Enter your email address" required id="newsletter-email">
+      <button type="submit" class="btn btn-secondary">
+        <i class="fas fa-paper-plane"></i> Subscribe
+      </button>
+    </form>
+  </section>
+
+  <!-- LOCATION & HOURS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label scroll-animate">Find Us</span>
+      <h2 class="scroll-animate">Location & Hours</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;" class="scroll-animate">
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.843!2d72.8777!3d19.0759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzMzLjIiTiA3MsKwNTInMzkuNyJF!5e0!3m2!1sen!2sin!4v1605333575914!5m2!1sen!2sin"
+          allowfullscreen="" loading="lazy" title="Location Map">
+        </iframe>
+      </div>
+      <div>
+        <div style="background:white;border-radius:16px;padding:2rem;box-shadow:var(--shadow-sm);">
+          <h3 style="color:var(--primary);margin-bottom:1.5rem;font-size:1.5rem;">
+            <i class="fas fa-map-marker-alt" style="color:var(--secondary);margin-right:8px;"></i>
+            Espresso Emporium
+          </h3>
+          <p style="color:var(--text-muted);margin-bottom:2rem;">
+            42 Coffee Lane, Bandra West<br>Mumbai, Maharashtra — 400050
+          </p>
+          <h4 style="margin-bottom:1rem;font-family:var(--font-body);font-weight:700;color:var(--text-dark);">
+            <i class="fas fa-clock" style="color:var(--secondary);margin-right:8px;"></i>
+            Opening Hours
+          </h4>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;justify-content:space-between;padding:0.7rem 0;border-bottom:1px solid rgba(107,63,31,0.07);">
+              <span style="font-weight:600;">Monday – Friday</span>
+              <span style="color:var(--success);font-weight:600;">7:00 AM – 10:00 PM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.7rem 0;border-bottom:1px solid rgba(107,63,31,0.07);">
+              <span style="font-weight:600;">Saturday</span>
+              <span style="color:var(--success);font-weight:600;">8:00 AM – 11:00 PM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.7rem 0;">
+              <span style="font-weight:600;">Sunday</span>
+              <span style="color:var(--warning);font-weight:600;">9:00 AM – 9:00 PM</span>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="tel:+912212345678" class="btn btn-outline" style="flex:1;justify-content:center;">
+              <i class="fas fa-phone"></i> Call Us
+            </a>
+            <a href="reservation.html" class="btn btn-primary" style="flex:1;justify-content:center;">
+              <i class="fas fa-calendar"></i> Reserve
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="close-lightbox" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+    <img src="" alt="" class="lightbox-img" id="lightbox-img">
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+      <button class="close-cart" onclick="closeCart()" id="close-cart-btn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your cart is empty</p>
+        <a href="menu.html" class="btn btn-primary" onclick="closeCart()" style="margin-top:1rem;">
+          <i class="fas fa-utensils"></i> Browse Menu
+        </a>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-amount">₹0.00</span>
+      </div>
+      <button class="btn btn-primary w-100" onclick="proceedToCheckout()">
+        <i class="fas fa-credit-card"></i> Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">☕ Espresso Emporium</span>
+        <p>Since 2014, we've been crafting exceptional coffee experiences. Every cup tells a story of passion, quality, and community.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="menu.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Menu</a></li>
+          <li><a href="order.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Order Online</a></li>
+          <li><a href="reservation.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Reservations</a></li>
+          <li><a href="loyalty.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Loyalty Program</a></li>
+          <li><a href="blog.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>About Us</a></li>
+          <li><a href="gallery.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Gallery</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Contact</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Careers</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;margin-right:5px;"></i>Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li style="color:rgba(245,230,211,0.65);display:flex;gap:8px;align-items:flex-start;">
+            <i class="fas fa-map-marker-alt" style="color:var(--secondary);margin-top:3px;"></i>
+            42 Coffee Lane, Bandra West, Mumbai 400050
+          </li>
+          <li style="color:rgba(245,230,211,0.65);display:flex;gap:8px;">
+            <i class="fas fa-phone" style="color:var(--secondary);"></i>
+            +91 2212 345 678
+          </li>
+          <li style="color:rgba(245,230,211,0.65);display:flex;gap:8px;">
+            <i class="fas fa-envelope" style="color:var(--secondary);"></i>
+            hello@espressoemporium.com
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Espresso Emporium. All rights reserved. <br/> <br/><span style="color:var(--secondary);font-weight:600;letter-spacing:1px;font-size:0.9rem;">Designed & Developed by Prathamesh Giri<br><span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;margin-top:4px;display:inline-block;">Developed for Shubhangi Gavndagave (College Project)</span></span></p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Fetch featured menu from API
+    async function loadFeaturedMenu() {
+      const container = document.getElementById('featured-menu');
+      try {
+        const data = await apiGet('/menu');
+        if (!data || !data.length) throw new Error('No data');
+        
+        // Show 6 featured items
+        const featured = data.filter(item => item.available !== false).slice(0, 6);
+        container.innerHTML = featured.map((item, i) => `
+          <div class="menu-card hover-card card-3d" data-delay="${i+1}">
+            <div class="menu-card-img">
+              <img src="${item.image}" alt="${item.name}" loading="lazy" 
+                   onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80'">
+              <span class="menu-category-badge">${item.category}</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>${item.name}</h3>
+              <p>${item.description || 'A delightful blend crafted with premium ingredients.'}</p>
+              <div class="stars">
+                ${generateStars(item.rating || 4.5)}
+                <span style="color:var(--text-muted);font-weight:600;"> ${item.rating}</span>
+              </div>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">₹${parseFloat(item.price).toFixed(2)}</span>
+              <button class="btn btn-primary" style="padding:0.6rem 1.2rem;font-size:0.85rem;" 
+                      onclick="addToCart(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                <i class="fas fa-plus"></i> Add
+              </button>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        container.innerHTML = `<div style="text-align:center;padding:3rem;grid-column:1/-1;color:var(--text-muted);">
+          <i class="fas fa-plug" style="font-size:3rem;opacity:0.3;"></i>
+          <p style="margin-top:1rem;">Menu content unavailable. Make sure the server is running on port 3000.</p>
+          <a href="server start help" style="display:none;">start</a>
+        </div>`;
+      }
+    }
+
+    function generateStars(rating) {
+      const full = Math.floor(rating);
+      const half = rating % 1 >= 0.5 ? 1 : 0;
+      const empty = 5 - full - half;
+      return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+    }
+
+    // Lightbox
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeLightbox(); closeCart(); }
+    });
+
+    loadFeaturedMenu();
+  </script>
+</body>
+</html>

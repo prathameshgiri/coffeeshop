@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Espresso Emporium — get in touch via our form, phone, email, or find us on the map.">
+  <title>Contact — Espresso Emporium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo"><span>☕</span> Espresso Emporium</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order Online</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="loyalty.html">Loyalty</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><div class="cart-icon" id="cart-icon-nav" role="button"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></div></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div style="background:linear-gradient(135deg,var(--primary),#8b4f25);padding:6rem 5% 3rem;color:white;text-align:center;" class="fade-up">
+    <div class="hero-badge"><i class="fas fa-envelope"></i> We'd Love to Hear From You</div>
+    <h1 style="font-size:3rem;margin-bottom:1rem;">Contact Us</h1>
+    <p style="opacity:0.85;max-width:500px;margin:0 auto;">Drop us a message, give us a call, or come visit. We're always happy to chat.</p>
+  </div>
+
+  <section class="section">
+    <div class="contact-grid">
+      <!-- CONTACT FORM -->
+      <div style="background:white;border-radius:20px;padding:2.5rem;box-shadow:var(--shadow-sm);" class="scroll-animate">
+        <h2 style="color:var(--primary);margin-bottom:2rem;font-size:1.8rem;">
+          <i class="fas fa-paper-plane" style="color:var(--secondary);margin-right:10px;"></i>Send a Message
+        </h2>
+        <form id="contact-form" onsubmit="submitContact(event)">
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="text" id="contact-name" placeholder=" " required>
+              <label>Full Name *</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="email" id="contact-email" placeholder=" " required>
+              <label>Email Address *</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <input type="tel" id="contact-phone" placeholder=" ">
+              <label>Phone (optional)</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <select id="contact-subject">
+                <option value="">Select a subject</option>
+                <option>General Enquiry</option>
+                <option>Order Issue</option>
+                <option>Reservation Help</option>
+                <option>Feedback</option>
+                <option>Corporate Orders</option>
+                <option>Other</option>
+              </select>
+              <label>Subject</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="floating-input">
+              <textarea id="contact-message" placeholder=" " rows="5" required></textarea>
+              <label>Your Message *</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" id="contact-submit">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div class="scroll-animate" style="display:flex;flex-direction:column;gap:2rem;">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-text">
+              <h4>Visit Us</h4>
+              <p>42 Coffee Lane, Bandra West<br>Mumbai, Maharashtra — 400050</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-text">
+              <h4>Call Us</h4>
+              <p><a href="tel:+912212345678" style="color:var(--primary);font-weight:600;">+91 2212 345 678</a></p>
+              <p style="font-size:0.85rem;color:var(--text-muted);">Mon–Fri: 7AM–10PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-text">
+              <h4>Email Us</h4>
+              <p><a href="mailto:hello@espressoemporium.com" style="color:var(--primary);font-weight:600;">hello@espressoemporium.com</a></p>
+              <p style="font-size:0.85rem;color:var(--text-muted);">We respond within 24 hours</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-share-alt"></i></div>
+            <div class="contact-text">
+              <h4>Follow Us</h4>
+              <div style="display:flex;gap:0.75rem;margin-top:0.5rem;">
+                <a href="#" style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:var(--transition);">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" style="width:38px;height:38px;border-radius:50%;background:#1877f2;color:white;display:flex;align-items:center;justify-content:center;font-size:1rem;">
+                  <i class="fab fa-facebook"></i>
+                </a>
+                <a href="#" style="width:38px;height:38px;border-radius:50%;background:#1da1f2;color:white;display:flex;align-items:center;justify-content:center;font-size:1rem;">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" style="width:38px;height:38px;border-radius:50%;background:#ff0000;color:white;display:flex;align-items:center;justify-content:center;font-size:1rem;">
+                  <i class="fab fa-youtube"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="section bg-light">
+    <div class="section-header">
+      <span class="section-label scroll-animate">Find Us</span>
+      <h2 class="scroll-animate">We're Here</h2>
+    </div>
+    <div class="map-container scroll-animate">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.843!2d72.8777!3d19.0759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzMzLjIiTiA3MsKwNTInMzkuNyJF!5e0!3m2!1sen!2sin!4v1605333575914!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy" title="Espresso Emporium Location">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0.00</span></div><button class="btn btn-primary w-100" onclick="proceedToCheckout()"><i class="fas fa-credit-card"></i> Checkout</button></div>
+  </div>
+
+  <footer style="background:var(--text-dark);color:rgba(245,230,211,0.8);padding:3rem 5% 1.5rem;text-align:center;">
+    <div class="footer-bottom"><p>© 2024 Espresso Emporium. All rights reserved. <br/> <br/><span style="color:var(--secondary);font-weight:600;letter-spacing:1px;font-size:0.9rem;">Designed & Developed by Prathamesh Giri<br><span style="font-size:0.8rem;color:var(--text-muted);font-weight:400;margin-top:4px;display:inline-block;">Developed for Shubhangi Gavndagave (College Project)</span></span></p></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    async function submitContact(e) {
+      e.preventDefault();
+      const btn = document.getElementById('contact-submit');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      
+      const payload = {
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        phone: document.getElementById('contact-phone').value,
+        subject: document.getElementById('contact-subject').value,
+        message: document.getElementById('contact-message').value
+      };
+
+      try {
+        const res = await fetch('http://localhost:3000/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          showToast('✅ Message sent! We\'ll get back to you within 24 hours.', 'success');
+          document.getElementById('contact-form').reset();
+        } else {
+          showToast('Failed to send message. Please try again later.', 'error');
+        }
+      } catch (err) {
+        showToast('Network error, please try again later.', 'error');
+      }
+      
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    }
+  </script>
+</body>
+</html>

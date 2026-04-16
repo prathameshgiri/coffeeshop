@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Espresso Emporium Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><span class="logo-icon"><i class="fas fa-coffee"></i></span><span class="logo-text">Emporium Admin</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span class="nav-text">Dashboard</span></a></li>
+      <li><a href="manage-orders.html"><i class="fas fa-shopping-bag"></i><span class="nav-text">Orders</span></a></li>
+      <li><a href="manage-menu.html"><i class="fas fa-utensils"></i><span class="nav-text">Menu</span></a></li>
+      <li><a href="inventory.html"><i class="fas fa-boxes"></i><span class="nav-text">Inventory</span></a></li>
+      <li><a href="manage-staff.html"><i class="fas fa-users"></i><span class="nav-text">Staff</span></a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-line"></i><span class="nav-text">Reports</span></a></li>
+      <li><a href="reservations.html"><i class="fas fa-calendar-alt"></i><span class="nav-text">Reservations</span></a></li>
+      <li><a href="settings.html"><i class="fas fa-cog"></i><span class="nav-text">Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i><span class="nav-text">Logout</span></a></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Settings</span>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile" id="logout-btn"><div class="admin-avatar">A</div><span class="admin-name">Admin</span></div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Settings</h1><div class="page-subtitle">System configuration and admin preferences.</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:900px;">
+        <!-- SHOP INFO -->
+        <div style="background:var(--cards);border-radius:14px;border:1px solid var(--border);padding:2rem;">
+          <h3 style="margin-bottom:1.5rem;color:var(--accent);font-size:1.1rem;">
+            <i class="fas fa-store"></i> Shop Information
+          </h3>
+          <div class="form-group"><label>Shop Name</label><input type="text" class="form-control" value="Espresso Emporium"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" class="form-control" value="+91 2212 345 678"></div>
+          <div class="form-group"><label>Email</label><input type="email" class="form-control" value="hello@espressoemporium.com"></div>
+          <div class="form-group"><label>Address</label><textarea class="form-control" rows="2">42 Coffee Lane, Bandra West, Mumbai 400050</textarea></div>
+          <button class="btn btn-primary" onclick="showToast('Shop info saved!','success')"><i class="fas fa-save"></i> Save</button>
+        </div>
+
+        <!-- HOURS -->
+        <div style="background:var(--cards);border-radius:14px;border:1px solid var(--border);padding:2rem;">
+          <h3 style="margin-bottom:1.5rem;color:var(--accent);font-size:1.1rem;">
+            <i class="fas fa-clock"></i> Opening Hours
+          </h3>
+          <div class="form-group"><label>Monday–Friday</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <input type="time" class="form-control" value="07:00">
+              <input type="time" class="form-control" value="22:00">
+            </div>
+          </div>
+          <div class="form-group"><label>Saturday</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <input type="time" class="form-control" value="08:00">
+              <input type="time" class="form-control" value="23:00">
+            </div>
+          </div>
+          <div class="form-group"><label>Sunday</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <input type="time" class="form-control" value="09:00">
+              <input type="time" class="form-control" value="21:00">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Hours saved!','success')"><i class="fas fa-save"></i> Save</button>
+        </div>
+
+        <!-- CHANGE PASSWORD -->
+        <div style="background:var(--cards);border-radius:14px;border:1px solid var(--border);padding:2rem;">
+          <h3 style="margin-bottom:1.5rem;color:var(--accent);font-size:1.1rem;">
+            <i class="fas fa-lock"></i> Change Password
+          </h3>
+          <div class="form-group"><label>Current Password</label><input type="password" class="form-control" placeholder="••••••••"></div>
+          <div class="form-group"><label>New Password</label><input type="password" class="form-control" placeholder="••••••••"></div>
+          <div class="form-group"><label>Confirm New Password</label><input type="password" class="form-control" placeholder="••••••••"></div>
+          <button class="btn btn-primary" onclick="showToast('Password updated!','success')"><i class="fas fa-key"></i> Update Password</button>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div style="background:var(--cards);border-radius:14px;border:1px solid var(--border);padding:2rem;">
+          <h3 style="margin-bottom:1.5rem;color:var(--accent);font-size:1.1rem;">
+            <i class="fas fa-bell"></i> Notification Settings
+          </h3>
+          <div style="display:flex;flex-direction:column;gap:1.2rem;">
+            ${[
+              ['New Order Alert', true],
+              ['Low Stock Alert', true],
+              ['Reservation Alert', true],
+              ['Daily Revenue Report', false],
+              ['Weekly Summary Email', true]
+            ].map(([label, checked]) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.9rem;">${label}</span>
+                <div class="toggle-track ${checked ? 'on' : ''}" onclick="this.classList.toggle('on')" style="cursor:pointer;flex-shrink:0;">
+                  <div class="toggle-thumb"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="btn btn-primary" style="margin-top:1.5rem;width:100%;" onclick="showToast('Notification settings saved!','success')"><i class="fas fa-save"></i> Save Preferences</button>
+        </div>
+
+        <!-- SYSTEM INFO -->
+        <div style="background:var(--cards);border-radius:14px;border:1px solid var(--border);padding:2rem;grid-column:1/-1;">
+          <h3 style="margin-bottom:1.5rem;color:var(--accent);font-size:1.1rem;">
+            <i class="fas fa-server"></i> System Info
+          </h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+            <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Customer API</div>
+              <div style="color:var(--success);font-weight:600;"><i class="fas fa-circle" style="font-size:0.6rem;"></i> http://localhost:3000</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Admin API</div>
+              <div style="color:var(--success);font-weight:600;"><i class="fas fa-circle" style="font-size:0.6rem;"></i> http://localhost:4000</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Auth Method</div>
+              <div style="font-weight:600;">JWT Bearer Token</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:4px;">Data Storage</div>
+              <div style="font-weight:600;">JSON File-based</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="showToast('Server health check triggered...','info')"><i class="fas fa-heartbeat"></i> Health Check</button>
+            <button class="btn btn-danger" onclick="confirmAction('Clear all orders? This cannot be undone.',()=>showToast('Orders cleared','success'))">
+              <i class="fas fa-trash"></i> Clear Orders
+            </button>
+            <button class="btn btn-secondary" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

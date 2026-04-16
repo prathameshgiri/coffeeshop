@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations — Espresso Emporium Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><span class="logo-icon"><i class="fas fa-coffee"></i></span><span class="logo-text">Emporium Admin</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span class="nav-text">Dashboard</span></a></li>
+      <li><a href="manage-orders.html"><i class="fas fa-shopping-bag"></i><span class="nav-text">Orders</span></a></li>
+      <li><a href="manage-menu.html"><i class="fas fa-utensils"></i><span class="nav-text">Menu</span></a></li>
+      <li><a href="inventory.html"><i class="fas fa-boxes"></i><span class="nav-text">Inventory</span></a></li>
+      <li><a href="manage-staff.html"><i class="fas fa-users"></i><span class="nav-text">Staff</span></a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-line"></i><span class="nav-text">Reports</span></a></li>
+      <li><a href="reservations.html"><i class="fas fa-calendar-alt"></i><span class="nav-text">Reservations</span></a></li>
+      <li><a href="settings.html"><i class="fas fa-cog"></i><span class="nav-text">Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i><span class="nav-text">Logout</span></a></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Reservations</span>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile" id="logout-btn"><div class="admin-avatar">A</div><span class="admin-name">Admin</span></div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Reservations</h1><div class="page-subtitle">Manage table reservations and upcoming bookings.</div></div>
+        <button class="btn btn-secondary" onclick="exportToCSV(allReservations,'reservations-export')"><i class="fas fa-download"></i> Export</button>
+      </div>
+
+      <!-- Today's Quick Stats -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:2rem;">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(200,134,10,0.12);color:var(--accent);"><i class="fas fa-calendar-day"></i></div>
+          <div class="stat-info"><h3>Today</h3><div class="stat-value" id="today-res">0</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(33,150,243,0.12);color:#2196F3;"><i class="fas fa-calendar-week"></i></div>
+          <div class="stat-info"><h3>This Week</h3><div class="stat-value" id="week-res">0</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(76,175,80,0.12);color:var(--success);"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><h3>Confirmed</h3><div class="stat-value" id="confirmed-res">0</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(156,39,176,0.12);color:#9C27B0;"><i class="fas fa-users"></i></div>
+          <div class="stat-info"><h3>Total Guests</h3><div class="stat-value" id="total-guests">0</div></div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-input-wrapper" style="max-width:300px;">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-input" id="res-search" placeholder="Search by name or phone..." oninput="filterReservations()">
+        </div>
+        <select class="form-control" id="res-status-filter" onchange="filterReservations()" style="max-width:180px;padding:0.7rem 2rem 0.7rem 1rem;">
+          <option value="">All Statuses</option>
+          <option>confirmed</option>
+          <option>cancelled</option>
+          <option>pending</option>
+        </select>
+        <input type="date" class="form-control" id="res-date-filter" onchange="filterReservations()" style="max-width:180px;padding:0.7rem 1rem;">
+      </div>
+
+      <div class="table-container">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Guests</th>
+                <th>Table</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="res-tbody">
+              <tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+  let allReservations = [];
+
+  async function loadReservations() {
+    const data = await apiFetch('/reservations');
+    allReservations = data || [];
+    
+    const today = new Date().toISOString().split('T')[0];
+    const weekStart = new Date();
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+    
+    const todayRes = allReservations.filter(r => r.date === today);
+    const weekRes = allReservations.filter(r => new Date(r.date) >= weekStart);
+    const confirmed = allReservations.filter(r => r.status === 'confirmed' || !r.status);
+    const totalGuests = allReservations.reduce((sum, r) => sum + parseInt(r.guests || 0), 0);
+
+    animateValue(document.getElementById('today-res'), 0, todayRes.length);
+    animateValue(document.getElementById('week-res'), 0, weekRes.length);
+    animateValue(document.getElementById('confirmed-res'), 0, confirmed.length);
+    animateValue(document.getElementById('total-guests'), 0, totalGuests);
+    
+    renderReservations(allReservations);
+  }
+
+  function renderReservations(items) {
+    const tbody = document.getElementById('res-tbody');
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted);">No reservations found</td></tr>';
+      return;
+    }
+    tbody.innerHTML = [...items].sort((a, b) => new Date(b.date) - new Date(a.date)).map(r => `
+      <tr>
+        <td style="font-weight:600;">${r.name || '—'}</td>
+        <td style="color:var(--text-muted);">${r.phone || '—'}</td>
+        <td>${r.date || '—'}</td>
+        <td>${r.time || '—'}</td>
+        <td style="text-align:center;">
+          <span style="background:rgba(200,134,10,0.1);color:var(--accent);padding:3px 10px;border-radius:4px;font-weight:700;">
+            ${r.guests || 1}
+          </span>
+        </td>
+        <td>${r.tableName || (r.tableId ? `Table ${r.tableId}` : '—')}</td>
+        <td>
+          <select class="form-control" style="padding:0.3rem 1.5rem 0.3rem 0.5rem;font-size:0.82rem;"
+                  onchange="updateResStatus('${r.id}', this.value)">
+            <option ${(r.status||'confirmed')==='confirmed'?'selected':''} value="confirmed">Confirmed</option>
+            <option ${r.status==='cancelled'?'selected':''} value="cancelled">Cancelled</option>
+            <option ${r.status==='pending'?'selected':''} value="pending">Pending</option>
+          </select>
+        </td>
+        <td style="color:var(--text-muted);font-size:0.82rem;max-width:150px;overflow:hidden;text-overflow:ellipsis;">${r.notes || '—'}</td>
+        <td>
+          <button class="btn btn-icon btn-danger" onclick="deleteReservation('${r.id}','${r.name}')" title="Delete">
+            <i class="fas fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function filterReservations() {
+    const search = document.getElementById('res-search').value.toLowerCase();
+    const status = document.getElementById('res-status-filter').value;
+    const date = document.getElementById('res-date-filter').value;
+    const filtered = allReservations.filter(r => {
+      const matchSearch = !search || (r.name||'').toLowerCase().includes(search) || (r.phone||'').includes(search);
+      const matchStatus = !status || (r.status || 'confirmed') === status;
+      const matchDate = !date || r.date === date;
+      return matchSearch && matchStatus && matchDate;
+    });
+    renderReservations(filtered);
+  }
+
+  async function updateResStatus(id, status) {
+    await apiFetch(`/reservations/${id}`, { method: 'PUT', body: JSON.stringify({ status }) });
+    showToast(`Reservation status updated to "${status}"`, 'success');
+    await loadReservations();
+  }
+
+  function deleteReservation(id, name) {
+    confirmAction(`Delete reservation for "${name}"?`, async () => {
+      await apiFetch(`/reservations/${id}`, { method: 'DELETE' });
+      showToast(`Reservation deleted`, 'success');
+      await loadReservations();
+    });
+  }
+
+  loadReservations();
+  setInterval(loadReservations, 15000);
+</script>
+</body>
+</html>

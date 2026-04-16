@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Menu — Espresso Emporium Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><span class="logo-icon"><i class="fas fa-coffee"></i></span><span class="logo-text">Emporium Admin</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span class="nav-text">Dashboard</span></a></li>
+      <li><a href="manage-orders.html"><i class="fas fa-shopping-bag"></i><span class="nav-text">Orders</span></a></li>
+      <li><a href="manage-menu.html"><i class="fas fa-utensils"></i><span class="nav-text">Menu</span></a></li>
+      <li><a href="inventory.html"><i class="fas fa-boxes"></i><span class="nav-text">Inventory</span></a></li>
+      <li><a href="manage-staff.html"><i class="fas fa-users"></i><span class="nav-text">Staff</span></a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-line"></i><span class="nav-text">Reports</span></a></li>
+      <li><a href="reservations.html"><i class="fas fa-calendar-alt"></i><span class="nav-text">Reservations</span></a></li>
+      <li><a href="settings.html"><i class="fas fa-cog"></i><span class="nav-text">Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i><span class="nav-text">Logout</span></a></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Menu Management</span>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile" id="logout-btn"><div class="admin-avatar">A</div><span class="admin-name">Admin</span></div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Manage Menu</h1><div class="page-subtitle">Add, edit, or remove menu items. Changes reflect live on customer site.</div></div>
+        <button class="btn btn-primary" onclick="openAddModal()"><i class="fas fa-plus"></i> Add Item</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-input-wrapper" style="max-width:300px;">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-input" placeholder="Search menu items..." id="menu-search" oninput="filterMenu()">
+        </div>
+        <select class="form-control" id="cat-filter" onchange="filterMenu()" style="max-width:200px;padding:0.7rem 2rem 0.7rem 1rem;">
+          <option value="">All Categories</option>
+          <option>Hot Coffee</option>
+          <option>Cold Coffee</option>
+          <option>Teas</option>
+          <option>Snacks</option>
+          <option>Desserts</option>
+        </select>
+        <span id="menu-count" style="font-size:0.85rem;color:var(--text-muted);margin-left:auto;display:flex;align-items:center;"></span>
+      </div>
+
+      <div class="item-grid" id="menu-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);">
+          <i class="fas fa-spinner fa-spin fa-2x"></i>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal" id="menu-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modal-title"><i class="fas fa-utensils"></i> Add Menu Item</h2>
+      <button class="close-modal"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="menu-form" onsubmit="saveItem(event)">
+      <input type="hidden" id="item-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Item Name *</label>
+          <input type="text" class="form-control" id="item-name" required placeholder="e.g. Caramel Latte">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select class="form-control" id="item-category" required>
+            <option value="">Select</option>
+            <option>Hot Coffee</option>
+            <option>Cold Coffee</option>
+            <option>Teas</option>
+            <option>Snacks</option>
+            <option>Desserts</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Price ($) *</label>
+          <input type="number" class="form-control" id="item-price" step="0.01" min="0" required placeholder="4.50">
+        </div>
+        <div class="form-group">
+          <label>Rating (out of 5)</label>
+          <input type="number" class="form-control" id="item-rating" step="0.1" min="0" max="5" placeholder="4.5">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" id="item-desc" rows="2" placeholder="Brief description of the item..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Image URL</label>
+        <input type="url" class="form-control" id="item-image" placeholder="https://images.unsplash.com/..." oninput="previewImage(this.value)">
+        <img id="image-preview" src="" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-top:0.75rem;display:none;">
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:1rem;">
+        <label>Available</label>
+        <input type="checkbox" id="item-available" checked style="width:18px;height:18px;accent-color:var(--accent);">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:1rem;">
+        <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="save-item-btn">
+          <i class="fas fa-save"></i> Save Item
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+  let allMenu = [];
+
+  async function loadMenu() {
+    const data = await apiFetch('/menu');
+    allMenu = data || [];
+    renderMenu(allMenu);
+  }
+
+  function renderMenu(items) {
+    const grid = document.getElementById('menu-grid');
+    document.getElementById('menu-count').textContent = `${items.length} item(s)`;
+    if (!items.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);">No items found.</div>';
+      return;
+    }
+    grid.innerHTML = items.map(item => `
+      <div class="item-card">
+        <div class="item-card-img">
+          <img src="${item.image || 'https://via.placeholder.com/280x180?text=No+image'}" alt="${item.name}"
+               onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80'">
+          ${!item.available ? '<div class="unavailable-overlay"><span class="badge danger" style="font-size:0.82rem;">Unavailable</span></div>' : ''}
+          <span class="badge" style="position:absolute;top:10px;right:10px;background:rgba(26,26,46,0.85);color:var(--accent);">${item.category}</span>
+        </div>
+        <div class="item-card-body">
+          <h3>${item.name}</h3>
+          <p style="margin:0.25rem 0 0.5rem;">${item.description || '—'}</p>
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;">
+            <span class="item-price">₹${parseFloat(item.price).toFixed(2)}</span>
+            <span style="color:#ffc107;font-size:0.85rem;">${'★'.repeat(Math.floor(item.rating||4))}</span>
+            <span style="color:var(--text-muted);font-size:0.82rem;">${item.rating || 4}</span>
+          </div>
+        </div>
+        <div class="item-card-actions">
+          <button class="btn btn-icon btn-warning" onclick="openEditModal(${JSON.stringify(item).replace(/"/g,'&quot;')})" title="Edit">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button class="btn btn-icon" style="background:rgba(255,255,255,0.08);" onclick="toggleAvailable('${item.id}', ${!item.available})" title="${item.available ? 'Mark unavailable' : 'Mark available'}">
+            <i class="fas fa-${item.available ? 'eye-slash' : 'eye'}"></i>
+          </button>
+          <button class="btn btn-icon btn-danger" onclick="deleteItem('${item.id}','${item.name}')" title="Delete">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMenu() {
+    const search = document.getElementById('menu-search').value.toLowerCase();
+    const cat = document.getElementById('cat-filter').value;
+    const filtered = allMenu.filter(i => {
+      const matchSearch = !search || i.name.toLowerCase().includes(search) || (i.description || '').toLowerCase().includes(search);
+      const matchCat = !cat || i.category === cat;
+      return matchSearch && matchCat;
+    });
+    renderMenu(filtered);
+  }
+
+  function openAddModal() {
+    document.getElementById('modal-title').innerHTML = '<i class="fas fa-plus"></i> Add Menu Item';
+    document.getElementById('menu-form').reset();
+    document.getElementById('item-id').value = '';
+    document.getElementById('item-available').checked = true;
+    document.getElementById('image-preview').style.display = 'none';
+    openModal('menu-modal');
+  }
+
+  function openEditModal(item) {
+    document.getElementById('modal-title').innerHTML = '<i class="fas fa-edit"></i> Edit Menu Item';
+    document.getElementById('item-id').value = item.id;
+    document.getElementById('item-name').value = item.name;
+    document.getElementById('item-category').value = item.category;
+    document.getElementById('item-price').value = item.price;
+    document.getElementById('item-rating').value = item.rating || '';
+    document.getElementById('item-desc').value = item.description || '';
+    document.getElementById('item-image').value = item.image || '';
+    document.getElementById('item-available').checked = item.available !== false;
+    previewImage(item.image);
+    openModal('menu-modal');
+  }
+
+  function previewImage(url) {
+    const preview = document.getElementById('image-preview');
+    if (url) {
+      preview.src = url;
+      preview.style.display = 'block';
+      preview.onerror = () => preview.style.display = 'none';
+    } else {
+      preview.style.display = 'none';
+    }
+  }
+
+  async function saveItem(e) {
+    e.preventDefault();
+    const btn = document.getElementById('save-item-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    
+    const id = document.getElementById('item-id').value;
+    const payload = {
+      name: document.getElementById('item-name').value,
+      category: document.getElementById('item-category').value,
+      price: parseFloat(document.getElementById('item-price').value),
+      rating: parseFloat(document.getElementById('item-rating').value) || 4.5,
+      description: document.getElementById('item-desc').value,
+      image: document.getElementById('item-image').value,
+      available: document.getElementById('item-available').checked
+    };
+
+    const endpoint = id ? `/menu/${id}` : '/menu';
+    const method = id ? 'PUT' : 'POST';
+    
+    const result = await apiFetch(endpoint, { method, body: JSON.stringify(payload) });
+    if (result) {
+      showToast(`Item ${id ? 'updated' : 'added'} successfully!`, 'success');
+      closeModal('menu-modal');
+      await loadMenu();
+    }
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-save"></i> Save Item';
+  }
+
+  async function toggleAvailable(id, available) {
+    await apiFetch(`/menu/${id}`, { method: 'PUT', body: JSON.stringify({ available }) });
+    showToast(`Item marked as ${available ? 'available' : 'unavailable'}`, 'success');
+    await loadMenu();
+  }
+
+  function deleteItem(id, name) {
+    confirmAction(`Delete "${name}" from the menu? This cannot be undone.`, async () => {
+      await apiFetch(`/menu/${id}`, { method: 'DELETE' });
+      showToast(`"${name}" deleted successfully`, 'success');
+      await loadMenu();
+    });
+  }
+
+  loadMenu();
+</script>
+</body>
+</html>

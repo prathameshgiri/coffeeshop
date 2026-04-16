@@ -1,0 +1,172 @@
+[
+  {
+    "id": "ord-001-abc",
+    "customer": "Priya Sharma",
+    "items": [
+      {
+        "name": "Cappuccino",
+        "qty": 2,
+        "price": 4.5
+      },
+      {
+        "name": "Butter Croissant",
+        "qty": 1,
+        "price": 3
+      }
+    ],
+    "total": 12,
+    "status": "Delivered",
+    "paymentMethod": "UPI",
+    "phone": "9876543210",
+    "notes": "Extra foam please",
+    "date": "2026-04-15T08:30:00.000Z"
+  },
+  {
+    "id": "ord-002-def",
+    "customer": "Rahul Mehta",
+    "items": [
+      {
+        "name": "Cold Brew",
+        "qty": 1,
+        "price": 5.25
+      },
+      {
+        "name": "Tiramisu",
+        "qty": 1,
+        "price": 6.5
+      }
+    ],
+    "total": 11.75,
+    "status": "Delivered",
+    "paymentMethod": "Card",
+    "phone": "9123456789",
+    "notes": "",
+    "date": "2026-04-15T09:10:00.000Z"
+  },
+  {
+    "id": "ord-003-ghi",
+    "customer": "Ananya Patel",
+    "items": [
+      {
+        "name": "Matcha Green Tea Latte",
+        "qty": 1,
+        "price": 4.5
+      },
+      {
+        "name": "Avocado Toast",
+        "qty": 1,
+        "price": 5.5
+      }
+    ],
+    "total": 10,
+    "status": "Ready",
+    "paymentMethod": "Cash",
+    "phone": "8765432109",
+    "notes": "Less sugar",
+    "date": "2026-04-15T10:45:00.000Z"
+  },
+  {
+    "id": "ord-004-jkl",
+    "customer": "Vikram Singh",
+    "items": [
+      {
+        "name": "Frappuccino",
+        "qty": 2,
+        "price": 6
+      }
+    ],
+    "total": 12,
+    "status": "Preparing",
+    "paymentMethod": "UPI",
+    "phone": "7654321098",
+    "notes": "Takeaway",
+    "date": "2026-04-15T11:20:00.000Z"
+  },
+  {
+    "id": "ord-005-mno",
+    "customer": "Sunita Desai",
+    "items": [
+      {
+        "name": "Classic Espresso",
+        "qty": 1,
+        "price": 3.5
+      },
+      {
+        "name": "Dark Chocolate Cake",
+        "qty": 1,
+        "price": 5.5
+      }
+    ],
+    "total": 9,
+    "status": "Pending",
+    "paymentMethod": "Card",
+    "phone": "6543210987",
+    "notes": "",
+    "date": "2026-04-15T12:05:00.000Z"
+  },
+  {
+    "id": "ord-006-pqr",
+    "customer": "Arjun Nair",
+    "items": [
+      {
+        "name": "Nitro Cold Brew",
+        "qty": 1,
+        "price": 6.5
+      },
+      {
+        "name": "Club Sandwich",
+        "qty": 1,
+        "price": 6
+      },
+      {
+        "name": "Cheesecake Slice",
+        "qty": 1,
+        "price": 5
+      }
+    ],
+    "total": 17.5,
+    "status": "Pending",
+    "paymentMethod": "UPI",
+    "phone": "5432109876",
+    "notes": "Dine-in table 5",
+    "date": "2026-04-15T12:30:00.000Z"
+  },
+  {
+    "id": "6867ad99-f14b-4d06-a194-d4bbd85f5d59",
+    "customer": "Prathamesh Giri",
+    "phone": "8698333062",
+    "email": "contact@prathameshgiri.in",
+    "orderType": "Takeaway",
+    "address": "",
+    "notes": "Na",
+    "paymentMethod": "Cash",
+    "items": [
+      {
+        "name": "Cappuccino",
+        "qty": 1,
+        "price": 180
+      }
+    ],
+    "subtotal": "180.00",
+    "tax": "9.00",
+    "total": "189.00",
+    "status": "Pending",
+    "date": "2026-04-16T03:09:26.868Z"
+  },
+  {
+    "id": "faba45ab-b668-4b73-adbc-82d3eed0e25e",
+    "customer": "Prathamesh Giri",
+    "phone": "8698333062",
+    "email": "contact@prathameshgiri.in",
+    "orderType": "Takeaway",
+    "address": "",
+    "notes": "Na",
+    "paymentMethod": "Cash",
+    "items": [],
+    "subtotal": "0.00",
+    "tax": "0.00",
+    "total": "0.00",
+    "status": "Delivered",
+    "date": "2026-04-16T03:09:34.365Z"
+  }
+]

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Espresso Emporium Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-icon"><i class="fas fa-coffee"></i></span>
+      <span class="logo-text">Emporium Admin</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span class="nav-text">Dashboard</span></a></li>
+      <li><a href="manage-orders.html"><i class="fas fa-shopping-bag"></i><span class="nav-text">Orders</span></a></li>
+      <li><a href="manage-menu.html"><i class="fas fa-utensils"></i><span class="nav-text">Menu</span></a></li>
+      <li><a href="inventory.html"><i class="fas fa-boxes"></i><span class="nav-text">Inventory</span></a></li>
+      <li><a href="manage-staff.html"><i class="fas fa-users"></i><span class="nav-text">Staff</span></a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-line"></i><span class="nav-text">Reports</span></a></li>
+      <li><a href="reservations.html"><i class="fas fa-calendar-alt"></i><span class="nav-text">Reservations</span></a></li>
+      <li><a href="settings.html"><i class="fas fa-cog"></i><span class="nav-text">Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i><span class="nav-text">Logout</span></a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Dashboard Overview</span>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn" title="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge" id="notif-count">3</span>
+        </button>
+        <div class="admin-profile" id="logout-btn">
+          <div class="admin-avatar">A</div>
+          <span class="admin-name">Admin</span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <div class="page-subtitle" id="current-date"></div>
+        </div>
+        <a href="../public/index.html" target="_blank" class="btn btn-secondary">
+          <i class="fas fa-external-link-alt"></i> View Customer Site
+        </a>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+          <div class="stat-info">
+            <h3>Today's Revenue</h3>
+            <div class="stat-value">₹<span id="revenue-val">0</span></div>
+            <div class="stat-change up"><i class="fas fa-arrow-up"></i> 12% vs yesterday</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#2196F3;background:rgba(33,150,243,0.12);"><i class="fas fa-shopping-bag"></i></div>
+          <div class="stat-info">
+            <h3>Total Orders</h3>
+            <div class="stat-value" id="orders-val">0</div>
+            <div class="stat-change up"><i class="fas fa-arrow-up"></i> 5 new today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#ffc107;background:rgba(255,193,7,0.12);"><i class="fas fa-clock"></i></div>
+          <div class="stat-info">
+            <h3>Pending Orders</h3>
+            <div class="stat-value" id="pending-val">0</div>
+            <div class="stat-change down"><i class="fas fa-exclamation"></i> Needs attention</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#E53935;background:rgba(229,57,53,0.12);"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="stat-info">
+            <h3>Low Stock Items</h3>
+            <div class="stat-value" id="stock-val">0</div>
+            <div class="stat-change down"><i class="fas fa-arrow-down"></i> Reorder needed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-line" style="color:var(--accent)"></i> Weekly Revenue</h3>
+          <canvas id="revenueChart" height="80"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-pie" style="color:var(--accent)"></i> Orders by Category</h3>
+          <canvas id="categoryChart" height="180"></canvas>
+        </div>
+      </div>
+
+      <!-- LOW STOCK ALERTS -->
+      <div id="low-stock-section"></div>
+
+      <!-- RECENT ORDERS TABLE -->
+      <div class="table-container">
+        <div class="table-header">
+          <h3><i class="fas fa-receipt"></i> Recent Orders</h3>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <span id="auto-refresh-indicator" style="font-size:0.8rem;color:var(--text-muted);">
+              <i class="fas fa-circle" style="color:var(--success);font-size:0.6rem;"></i> Live
+            </span>
+            <a href="manage-orders.html" class="btn btn-primary">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+  document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+  async function loadDashboard() {
+    // Reports
+    const data = await apiFetch('/reports');
+    if (data) {
+      animateValue(document.getElementById('revenue-val'), 0, parseFloat(data.todayRevenue), 1500);
+      animateValue(document.getElementById('orders-val'), 0, data.totalOrders, 1200);
+      animateValue(document.getElementById('pending-val'), 0, data.pendingOrders, 1000);
+    }
+
+    // Inventory - low stock
+    const inv = await apiFetch('/inventory');
+    if (inv) {
+      const lowStock = inv.filter(i => parseFloat(i.quantity) <= parseFloat(i.minStock));
+      animateValue(document.getElementById('stock-val'), 0, lowStock.length, 800);
+      
+      if (lowStock.length > 0) {
+        document.getElementById('low-stock-section').innerHTML = `
+          <div class="alert warning" style="margin-bottom:1.5rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+              <strong>${lowStock.length} item(s) need restocking:</strong>
+              ${lowStock.map(i => `<span style="background:rgba(255,193,7,0.15);padding:2px 8px;border-radius:4px;font-size:0.8rem;margin:0 3px;">${i.item}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Recent Orders
+    const orders = await apiFetch('/orders');
+    if (orders) {
+      const tbody = document.getElementById('recent-orders');
+      const recent = [...orders].reverse().slice(0, 8);
+      if (!recent.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted);">No orders yet</td></tr>';
+        return;
+      }
+      tbody.innerHTML = recent.map(o => `
+        <tr>
+          <td style="font-family:monospace;color:var(--text-muted);font-size:0.82rem;">#${(o.id || '').substring(0,8).toUpperCase()}</td>
+          <td style="font-weight:600;">${o.customer || '—'}</td>
+          <td style="color:var(--text-muted);font-size:0.85rem;">${o.items?.length || 0} item(s)</td>
+          <td style="font-weight:700;color:var(--accent);">₹${parseFloat(o.total || 0).toFixed(2)}</td>
+          <td><span class="badge" style="background:rgba(255,255,255,0.06);border-color:var(--border);color:var(--text-muted);">${o.paymentMethod || '—'}</span></td>
+          <td><span class="badge ${statusClass(o.status)}">${o.status}</span></td>
+          <td style="color:var(--text-muted);font-size:0.82rem;">${o.date ? new Date(o.date).toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'}) : '—'}</td>
+        </tr>
+      `).join('');
+      document.getElementById('notif-count').textContent = orders.filter(o => o.status === 'Pending').length;
+    }
+  }
+
+  // Charts
+  Chart.defaults.color = '#a0a0b0';
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+
+  function initCharts() {
+    new Chart(document.getElementById('revenueChart'), {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Revenue ($)',
+          data: [320, 450, 380, 520, 680, 890, 740],
+          borderColor: '#C8860A',
+          backgroundColor: 'rgba(200,134,10,0.08)',
+          tension: 0.4,
+          fill: true,
+          borderWidth: 2.5,
+          pointBackgroundColor: '#C8860A',
+          pointRadius: 4,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        animation: { duration: 1500, easing: 'easeInOutQuart' },
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('categoryChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Hot Coffee', 'Cold Coffee', 'Teas', 'Snacks', 'Desserts'],
+        datasets: [{
+          data: [45, 28, 12, 8, 7],
+          backgroundColor: ['#C8860A', '#2196F3', '#4CAF50', '#FF9800', '#9C27B0'],
+          borderWidth: 0,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        animation: { duration: 1500 },
+        cutout: '72%',
+        plugins: { legend: { position: 'bottom', labels: { padding: 16, boxWidth: 12, font: { size: 11 } } } }
+      }
+    });
+  }
+
+  // Auto-refresh every 15 seconds
+  setInterval(loadDashboard, 15000);
+
+  loadDashboard();
+  initCharts();
+</script>
+</body>
+</html>

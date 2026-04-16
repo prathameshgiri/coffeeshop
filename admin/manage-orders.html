@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Orders — Espresso Emporium Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><span class="logo-icon"><i class="fas fa-coffee"></i></span><span class="logo-text">Emporium Admin</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span class="nav-text">Dashboard</span></a></li>
+      <li><a href="manage-orders.html"><i class="fas fa-shopping-bag"></i><span class="nav-text">Orders</span></a></li>
+      <li><a href="manage-menu.html"><i class="fas fa-utensils"></i><span class="nav-text">Menu</span></a></li>
+      <li><a href="inventory.html"><i class="fas fa-boxes"></i><span class="nav-text">Inventory</span></a></li>
+      <li><a href="manage-staff.html"><i class="fas fa-users"></i><span class="nav-text">Staff</span></a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-line"></i><span class="nav-text">Reports</span></a></li>
+      <li><a href="reservations.html"><i class="fas fa-calendar-alt"></i><span class="nav-text">Reservations</span></a></li>
+      <li><a href="settings.html"><i class="fas fa-cog"></i><span class="nav-text">Settings</span></a></li>
+    </ul>
+    <div class="sidebar-footer"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i><span class="nav-text">Logout</span></a></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title">Order Management</span>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile" id="logout-btn"><div class="admin-avatar">A</div><span class="admin-name">Admin</span></div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><h1>Orders</h1><div class="page-subtitle">Real-time order tracking and management</div></div>
+        <div style="display:flex;gap:0.75rem;">
+          <span id="auto-tag" style="font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;"><i class="fas fa-circle" style="color:var(--success);font-size:0.6rem;"></i>Auto-refreshing every 10s</span>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <div class="search-input-wrapper" style="max-width:280px;">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-input" placeholder="Search by customer or ID..." id="order-search" oninput="filterOrders()">
+        </div>
+        <select class="form-control" id="status-filter" onchange="filterOrders()" style="max-width:180px;padding:0.7rem 2rem 0.7rem 1rem;">
+          <option value="">All Statuses</option>
+          <option>Pending</option>
+          <option>Preparing</option>
+          <option>Ready</option>
+          <option>Delivered</option>
+        </select>
+        <select class="form-control" id="type-filter" onchange="filterOrders()" style="max-width:160px;padding:0.7rem 2rem 0.7rem 1rem;">
+          <option value="">All Types</option>
+          <option>Dine-In</option>
+          <option>Takeaway</option>
+          <option>Delivery</option>
+        </select>
+        <div style="margin-left:auto;display:flex;gap:0.5rem;">
+          <span id="order-count-display" style="font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;"></span>
+        </div>
+      </div>
+
+      <!-- ORDERS TABLE -->
+      <div class="table-container">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+              <tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal" id="order-detail-modal">
+  <div class="modal-content" style="max-width:600px;">
+    <div class="modal-header">
+      <h2><i class="fas fa-receipt"></i> Order Details</h2>
+      <button class="close-modal"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="order-detail-content"></div>
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+      <h4 style="margin-bottom:1rem;font-weight:normal;color:var(--text-muted);">Update Status</h4>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-warning" onclick="updateStatus(currentOrderId, 'Pending')"><i class="fas fa-clock"></i> Pending</button>
+        <button class="btn btn-info" onclick="updateStatus(currentOrderId, 'Preparing')"><i class="fas fa-fire"></i> Preparing</button>
+        <button class="btn btn-success" onclick="updateStatus(currentOrderId, 'Ready')"><i class="fas fa-check"></i> Ready</button>
+        <button class="btn" style="background:#607d8b;" onclick="updateStatus(currentOrderId, 'Delivered')"><i class="fas fa-truck"></i> Delivered</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+  let allOrders = [];
+  let currentOrderId = null;
+
+  async function loadOrders() {
+    const data = await apiFetch('/orders');
+    if (!data) return;
+    allOrders = [...data].reverse();
+    renderOrders(allOrders);
+  }
+
+  function renderOrders(orders) {
+    const tbody = document.getElementById('orders-tbody');
+    document.getElementById('order-count-display').textContent = `${orders.length} order(s)`;
+    
+    if (!orders.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted);">No orders found</td></tr>';
+      return;
+    }
+    
+    tbody.innerHTML = orders.map(o => `
+      <tr>
+        <td style="font-family:monospace;font-size:0.82rem;color:var(--text-muted);">#${(o.id || '').substring(0,8).toUpperCase()}</td>
+        <td>
+          <div style="font-weight:600;">${o.customer || '—'}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">${o.phone || ''}</div>
+        </td>
+        <td><span class="badge" style="background:rgba(255,255,255,0.06);color:var(--text-muted);">${o.orderType || '—'}</span></td>
+        <td style="color:var(--text-muted);font-size:0.85rem;">${(o.items || []).map(i => `${i.name} ×${i.qty}`).join(', ').substring(0,40)}${((o.items||[]).join('').length > 40)?'...':''}</td>
+        <td style="font-weight:700;color:var(--accent);">₹${parseFloat(o.total || 0).toFixed(2)}</td>
+        <td><span class="badge" style="background:rgba(255,255,255,0.06);color:var(--text-muted);font-size:0.78rem;">${o.paymentMethod || '—'}</span></td>
+        <td>
+          <select class="form-control" style="padding:0.4rem 1.5rem 0.4rem 0.6rem;font-size:0.82rem;min-width:120px;"
+                  onchange="updateStatus('${o.id}', this.value)">
+            <option ${o.status==='Pending'?'selected':''}>Pending</option>
+            <option ${o.status==='Preparing'?'selected':''}>Preparing</option>
+            <option ${o.status==='Ready'?'selected':''}>Ready</option>
+            <option ${o.status==='Delivered'?'selected':''}>Delivered</option>
+          </select>
+        </td>
+        <td style="color:var(--text-muted);font-size:0.82rem;">${o.date ? new Date(o.date).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '—'}</td>
+        <td>
+          <div style="display:flex;gap:0.4rem;">
+            <button class="btn btn-icon btn-info" onclick="viewOrderDetail('${o.id}')" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function filterOrders() {
+    const search = document.getElementById('order-search').value.toLowerCase();
+    const status = document.getElementById('status-filter').value;
+    const type = document.getElementById('type-filter').value;
+    
+    const filtered = allOrders.filter(o => {
+      const matchSearch = !search || 
+        (o.customer || '').toLowerCase().includes(search) ||
+        (o.id || '').toLowerCase().includes(search);
+      const matchStatus = !status || o.status === status;
+      const matchType = !type || o.orderType === type;
+      return matchSearch && matchStatus && matchType;
+    });
+    renderOrders(filtered);
+  }
+
+  async function updateStatus(id, status) {
+    const result = await apiFetch(`/orders/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ status })
+    });
+    if (result) {
+      showToast(`Order updated to "${status}"`, 'success');
+      await loadOrders();
+    }
+  }
+
+  function viewOrderDetail(id) {
+    const order = allOrders.find(o => o.id === id);
+    if (!order) return;
+    currentOrderId = id;
+    
+    document.getElementById('order-detail-content').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+        <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:1rem;">
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Customer</div>
+          <div style="font-weight:600;">${order.customer}</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">${order.phone || ''}</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">${order.email || ''}</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:1rem;">
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Order Info</div>
+          <div>${order.orderType || 'N/A'} | ${order.paymentMethod}</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">${order.date ? new Date(order.date).toLocaleString() : ''}</div>
+          <span class="badge ${statusClass(order.status)}" style="margin-top:4px;">${order.status}</span>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:1rem;margin-bottom:1rem;">
+        <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.75rem;">Items Ordered</div>
+        ${(order.items || []).map(item => `
+          <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span>${item.name} × ${item.qty}</span>
+            <span style="color:var(--accent);font-weight:600;">₹${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        `).join('')}
+        <div style="display:flex;justify-content:space-between;margin-top:0.75rem;font-weight:700;color:var(--accent);">
+          <span>Total</span>
+          <span>₹${parseFloat(order.total || 0).toFixed(2)}</span>
+        </div>
+      </div>
+      ${order.notes ? `<div style="background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.2);border-radius:8px;padding:0.75rem;font-size:0.88rem;"><i class="fas fa-sticky-note" style="color:var(--warning);margin-right:6px;"></i>${order.notes}</div>` : ''}
+    `;
+    openModal('order-detail-modal');
+  }
+
+  // Auto-refresh every 10 seconds
+  setInterval(() => loadOrders(), 10000);
+  loadOrders();
+</script>
+</body>
+</html>
